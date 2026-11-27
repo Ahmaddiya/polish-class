@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polish Language Class Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Scheherazade+New:wght@700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { color-scheme: light; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+
+/* Layout: teal masthead with calligraphy and language switch, then one centred column: meeting card, then a vertical timeline of 100 lecture circles. */
+:root {
+  --bg: #f2f6f6;
+  --card: #ffffff;
+  --sunk: #f6f9f9;
+  --ink: #17262b;
+  --muted: #566a70;
+  --line: #d3dfe1;
+  --ring: #b9c8cb;
+  --heading: #0f4c5c;
+  --btn: #0f4c5c;
+  --btn-ink: #ffffff;
+  --focus: #1b7f79;
+  --hero-a: #0f4c5c;
+  --hero-b: #1b7f79;
+  --gold: #fde9a8;
+  --welcome-bg: #e4f5f2;
+  --welcome-edge: #1b7f79;
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --amber-ink: #92400e;
+  --ok: #2f7d32;
+  --ok-bg: #dcfce7;
+  --ok-ink: #166534;
+  --bad: #c0392b;
+  --bad-bg: #fee2e2;
+  --bad-ink: #991b1b;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-cal: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b181c; --card: #12252a; --sunk: #0f2024; --ink: #e4eff0; --muted: #93a9ae;
+    --line: #26434a; --ring: #3b5a61; --heading: #8fd3dc; --btn: #1f7a86; --btn-ink: #ffffff;
+    --focus: #7fd1da; --hero-a: #0a3440; --hero-b: #14615f; --gold: #fde9a8;
+    --welcome-bg: #10302f; --welcome-edge: #3fb0a6;
+    --amber: #fbbf24; --amber-bg: #3b2a08; --amber-ink: #fcd34d;
+    --ok: #3fa34d; --ok-bg: #12351b; --ok-ink: #86e594;
+    --bad: #d9534b; --bad-bg: #3d1613; --bad-ink: #ffa39b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b181c; --card: #12252a; --sunk: #0f2024; --ink: #e4eff0; --muted: #93a9ae;
+  --line: #26434a; --ring: #3b5a61; --heading: #8fd3dc; --btn: #1f7a86; --btn-ink: #ffffff;
+  --focus: #7fd1da; --hero-a: #0a3440; --hero-b: #14615f; --gold: #fde9a8;
+  --welcome-bg: #10302f; --welcome-edge: #3fb0a6;
+  --amber: #fbbf24; --amber-bg: #3b2a08; --amber-ink: #fcd34d;
+  --ok: #3fa34d; --ok-bg: #12351b; --ok-ink: #86e594;
+  --bad: #d9534b; --bad-bg: #3d1613; --bad-ink: #ffa39b;
+  color-scheme: dark;
+}
+:root[lang="ur"] { --font-body: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif; }
+:root[lang="ur"] body { line-height: 2.1; }
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Masthead */
+.hero {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 255, 255, .14), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(253, 233, 168, .12), transparent 40%),
+    linear-gradient(135deg, var(--hero-a), var(--hero-b));
+  color: #ffffff;
+  text-align: center;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+  padding-bottom: 1.4rem;
+}
+.hero-top { display: flex; justify-content: flex-end; }
+.langbtn {
+  background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,.6);
+  border-radius: 8px; padding: .3rem .9rem; font: 600 .85rem var(--font-body); cursor: pointer;
+}
+.langbtn:hover { background: rgba(255,255,255,.15); }
+.cal-wrap { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: .3rem 0 .5rem; }
+.cal-wrap::before, .cal-wrap::after {
+  content: ""; flex: 1 1 0; max-width: 110px; min-width: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.cal-wrap::after { transform: scaleX(-1); }
+.cal {
+  font-family: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 7.5vw, 3.2rem);
+  white-space: nowrap;
+  line-height: 1.9;
+  color: var(--gold);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .3);
+}
+.hero h1 { margin: 0; font-size: 1.7rem; font-weight: 700; text-wrap: balance; }
+.hero p { margin: .25rem 0 0; font-size: .95rem; opacity: .92; }
+
+main.wrap { padding-block: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.muted { color: var(--muted); }
+.small { font-size: .82rem; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.4rem; }
+.notice, .fatal {
+  border: 1px solid var(--amber); background: var(--amber-bg); color: var(--amber-ink);
+  border-radius: 10px; padding: .8rem 1rem; font-weight: 500;
+}
+.fatal { border-color: var(--bad); background: var(--bad-bg); color: var(--bad-ink); }
+
+/* Buttons and fields */
+.btn {
+  display: inline-block; border: 1px solid transparent; border-radius: 8px;
+  background: var(--btn); color: var(--btn-ink); font: 600 .9rem var(--font-body);
+  padding: .6rem 1.1rem; cursor: pointer; text-decoration: none; text-align: center;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ok { background: var(--ok); color: #ffffff; }
+.btn.bad { background: var(--bad); color: #ffffff; }
+.btn.meet { background: #00897b; color: #ffffff; padding: .75rem 1.5rem; }
+.btn.meet:disabled { background: var(--ring); color: var(--ink); }
+.btn.sm { padding: .35rem .8rem; font-size: .82rem; }
+label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .3rem; }
+input, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--ring); border-radius: 8px; padding: .6rem .75rem;
+}
+textarea { min-height: 96px; resize: vertical; }
+textarea[readonly] { background: var(--sunk); }
+.field { margin-bottom: 1rem; }
+.err { color: var(--bad-ink); font-size: .85rem; font-weight: 600; min-height: 1.2em; margin-top: .4rem; }
+
+/* Login */
+.login { max-width: 440px; width: 100%; margin-inline: auto; margin-top: 1rem; }
+.login h2 { margin: 0 0 .2rem; color: var(--heading); font-size: 1.35rem; }
+.login p { margin: 0 0 1.2rem; color: var(--muted); font-size: .9rem; }
+.login .btn { width: 100%; }
+.login .row { display: flex; gap: .6rem; }
+
+/* Top row and welcome */
+.who { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; font-weight: 700; color: var(--heading); }
+.welcome {
+  background: var(--welcome-bg); border-inline-start: 5px solid var(--welcome-edge);
+  padding: .9rem 1.1rem; border-radius: 8px; font-size: .95rem;
+}
+
+/* Meeting */
+.meeting { border-top: 4px solid var(--btn); display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
+.meeting h3 { margin: 0; color: var(--heading); font-size: 1.15rem; }
+.meeting .meta { color: var(--muted); font-weight: 500; font-size: .95rem; overflow-wrap: anywhere; }
+.hint { color: var(--muted); font-size: .82rem; margin-top: .35rem; }
+.edit { width: 100%; border-top: 1px solid var(--line); padding-top: .8rem; margin-top: .4rem; }
+.edit summary { cursor: pointer; font-weight: 600; color: var(--heading); }
+.edit form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; margin-top: .9rem; align-items: end; }
+.edit .wide { grid-column: 1 / -1; }
+.edit .actions { grid-column: 1 / -1; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+
+/* Teacher panel */
+.teacher { border: 2px solid var(--btn); }
+.teacher h3 { margin: 0; color: var(--heading); font-size: 1.15rem; }
+.t-head { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.t-tools { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.btn[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.sc { border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; background: var(--sunk); margin-bottom: .7rem; }
+.sc-top { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.answer-view {
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  padding: .6rem .75rem; margin: .5rem 0; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sc .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* Lectures */
+.sched-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.sched-head h2 { margin: 0; font-size: 1.3rem; color: var(--heading); }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+.legend span { display: flex; align-items: center; gap: .35rem; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dot.none { background: var(--ring); }
+.dot.pending { background: var(--amber); }
+.dot.approved { background: var(--ok); }
+.dot.rejected { background: var(--bad); }
+
+.tl-item { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 18px; }
+.tl-item:not(:last-child)::before {
+  content: ""; position: absolute; inset-inline-start: 24px; top: 50px; bottom: 0; width: 3px; background: var(--line);
+}
+.node {
+  position: relative; z-index: 1; width: 50px; height: 50px; border-radius: 50%; padding: 0;
+  border: 3px solid var(--ring); background: var(--card); color: var(--muted);
+  font: 700 .95rem var(--font-body); line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.node.pending { border-color: var(--amber); background: var(--amber-bg); color: var(--amber-ink); }
+.node.approved { border-color: var(--ok); background: var(--ok); color: #ffffff; }
+.node.rejected { border-color: var(--bad); background: var(--bad); color: #ffffff; }
+
+.lbox { border: 1px solid var(--line); background: var(--card); border-radius: 10px; overflow: hidden; min-width: 0; }
+.lhead {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+  padding: .85rem 1.1rem; background: transparent; border: 0; color: inherit; font: inherit;
+  text-align: start; cursor: pointer;
+}
+.lhead:hover { background: var(--sunk); }
+.lhead h4 { margin: 0; font-size: 1.02rem; }
+.ldate { font-size: .82rem; color: var(--muted); }
+.pill { font-size: .76rem; font-weight: 700; padding: .2rem .65rem; border-radius: 20px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.pill.pending { background: var(--amber-bg); color: var(--amber-ink); }
+.pill.approved { background: var(--ok-bg); color: var(--ok-ink); }
+.pill.rejected { background: var(--bad-bg); color: var(--bad-ink); }
+.dropdown { padding: 1rem; border-top: 1px solid var(--line); background: var(--sunk); display: flex; flex-direction: column; gap: .85rem; }
+.sub { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .9rem; min-width: 0; }
+.sub h5 { margin: 0 0 .55rem; font-size: .94rem; color: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+.ph { min-height: 56px; border: 1px dashed var(--ring); border-radius: 6px; background: var(--sunk); }
+.ph.msg { display: grid; place-items: center; padding: .6rem; color: var(--muted); font-size: .85rem; text-align: center; }
+.vid { width: 100%; max-height: 420px; background: #000000; border-radius: 6px; margin-bottom: .6rem; }
+.rec-edit { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .8rem; display: flex; flex-direction: column; gap: .7rem; }
+.rec-edit input[type="file"] { padding: .45rem .6rem; }
+.rec-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.rec-row input { flex: 1 1 200px; min-width: 0; }
+.rec-msg { font-size: .85rem; font-weight: 600; min-height: 1.2em; }
+.sub.ex.ok { border-color: var(--ok); background: var(--ok-bg); }
+.sub.ex.bad { border-color: var(--bad); background: var(--bad-bg); }
+.sub.ex textarea { margin-top: .7rem; }
+.sub.ex .btn { margin-top: .6rem; }
+.note { margin-top: .6rem; font-size: .88rem; font-weight: 600; }
+
+footer { text-align: center; padding-block: 1.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); background: var(--card); margin-top: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .node, .btn { transition: background-color .15s ease, border-color .15s ease; }
+}
+
+.portal { display: flex; flex-direction: column; gap: 1.25rem; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.who-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.linkbtn { background: none; border: 0; color: var(--heading); text-decoration: underline; cursor: pointer; font: 600 .85rem var(--font-body); padding: .9rem 0 0; display: block; margin-inline: auto; }
+.stu-row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.stu-name { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.edit .dp-form { display: flex; gap: .7rem; align-items: flex-end; flex-wrap: wrap; margin-top: 1rem; }
+.dp-form > div { flex: 1 1 220px; }
+details#stu-box { margin-top: 1rem; }
+</style>
+<script>
+/* Public settings. The publishable key is meant to be public. Never put the service_role key or the database password here. */
+window.PORTAL = {
+  url: 'https://fyxwtpybnacbydsmmlyt.supabase.co',
+  key: 'sb_publishable_a4FEaM_bU5mIMIG5MuA92g_NgsbK0ZD'
+};
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top"><button id="lang" class="langbtn" type="button"></button></div>
+    <div class="cal-wrap"><div class="cal" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</div></div>
+    <h1 data-i="title"></h1>
+    <p data-i="sub"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <p id="loading" class="muted" data-i="loading"></p>
+
+  <!-- Student login: name + surname + PIN -->
+  <section id="login" class="card login" hidden>
+    <h2 data-i="login_title"></h2>
+    <p data-i="login_help"></p>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="first" data-i="first"></label>
+        <input id="first" type="text" autocomplete="given-name" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="last" data-i="last"></label>
+        <input id="last" type="text" autocomplete="family-name" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="pin" data-i="pin"></label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" dir="ltr">
+        <div class="hint" data-i="pin_hint"></div>
+      </div>
+      <button id="login-go" class="btn" type="submit" data-i="enter"></button>
+      <div id="login-err" class="err" role="alert"></div>
+    </form>
+    <button id="to-teacher" class="linkbtn" type="button" data-i="teacher_login"></button>
+  </section>
+
+  <!-- Teacher login -->
+  <section id="tlogin" class="card login" hidden>
+    <h2 data-i="teacher_login"></h2>
+    <form id="tlogin-form" novalidate>
+      <div class="field">
+        <label for="t-email" data-i="email"></label>
+        <input id="t-email" type="email" autocomplete="username" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="t-pass" data-i="password"></label>
+        <input id="t-pass" type="password" autocomplete="current-password" dir="ltr">
+      </div>
+      <div class="row">
+        <button id="tlogin-go" class="btn" type="submit" data-i="sign_in"></button>
+        <button id="tlogin-back" class="btn ghost" type="button" data-i="back"></button>
+      </div>
+      <div id="tlogin-err" class="err" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- Choose or change PIN -->
+  <section id="setpin" class="card login" hidden>
+    <h2 id="sp-title"></h2>
+    <p id="sp-help"></p>
+    <form id="setpin-form" novalidate>
+      <div class="field" id="sp-old-box">
+        <label for="sp-old" data-i="old_pin"></label>
+        <input id="sp-old" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="sp-new" data-i="new_pin"></label>
+        <input id="sp-new" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="sp-new2" data-i="confirm_pin"></label>
+        <input id="sp-new2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" dir="ltr">
+      </div>
+      <div class="row">
+        <button id="sp-go" class="btn" type="submit" data-i="save_pin"></button>
+        <button id="sp-cancel" class="btn ghost" type="button" data-i="cancel"></button>
+      </div>
+      <div id="sp-err" class="err" role="alert"></div>
+    </form>
+  </section>
+
+  <div id="portal" class="portal" hidden>
+    <div class="who">
+      <span id="who-name"></span>
+      <span class="who-btns">
+        <button id="change-pin" class="btn ghost sm" type="button" data-i="change_pin"></button>
+        <button id="sign-out" class="btn ghost sm" type="button" data-i="sign_out"></button>
+      </span>
+    </div>
+
+    <section class="card meeting">
+      <h3 id="mt-title"></h3>
+      <div id="mt-meta" class="meta"></div>
+      <div id="mt-link-slot"></div>
+      <details id="mt-edit" class="edit" hidden>
+        <summary data-i="mt_edit"></summary>
+        <form id="mt-form" novalidate>
+          <div><label for="mt-lec" data-i="mt_lec"></label><input id="mt-lec" type="number" min="1" max="100" inputmode="numeric" dir="ltr"></div>
+          <div><label for="mt-date" data-i="date"></label><input id="mt-date" type="date" dir="ltr"></div>
+          <div><label for="mt-time" data-i="time"></label><input id="mt-time" type="time" dir="ltr"></div>
+          <div class="wide"><label for="mt-link" data-i="mt_link"></label><input id="mt-link" type="url" placeholder="https://meet.google.com/..." dir="ltr"></div>
+          <div class="actions">
+            <button class="btn" type="submit" data-i="mt_save"></button>
+            <span id="mt-msg" class="small muted" role="status"></span>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section id="teacher" class="card teacher" hidden>
+      <div class="t-head">
+        <h3 data-i="t_panel"></h3>
+        <div class="t-tools">
+          <span id="t-count" class="pill pending"></span>
+          <button id="f-pending" class="btn ghost sm" type="button" aria-pressed="true" data-i="f_pending"></button>
+          <button id="f-all" class="btn ghost sm" type="button" aria-pressed="false" data-i="f_all"></button>
+        </div>
+      </div>
+      <div id="t-msg" class="err" role="alert"></div>
+      <div id="t-list"></div>
+
+      <details id="stu-box" class="edit">
+        <summary data-i="students_h"></summary>
+        <div id="stu-list"></div>
+        <form id="dp-form" class="dp-form" novalidate>
+          <div>
+            <label for="dp-pin" data-i="default_pin_h"></label>
+            <input id="dp-pin" type="text" inputmode="numeric" maxlength="8" dir="ltr" autocomplete="off">
+          </div>
+          <button class="btn sm" type="submit" data-i="save"></button>
+          <span id="dp-msg" class="small muted" role="status"></span>
+        </form>
+      </details>
+    </section>
+
+    <div class="sched-head">
+      <h2 data-i="lectures_h"></h2>
+      <div class="legend">
+        <span><i class="dot none"></i><span data-i="st_none"></span></span>
+        <span><i class="dot pending"></i><span data-i="st_pending"></span></span>
+        <span><i class="dot approved"></i><span data-i="st_approved"></span></span>
+        <span><i class="dot rejected"></i><span data-i="st_rejected"></span></span>
+      </div>
+    </div>
+    <div id="timeline"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" data-i="footer"></div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var BASE = (window.PORTAL && window.PORTAL.url || '').replace(/\/+$/, '');
+  var KEY = window.PORTAL && window.PORTAL.key || '';
+  var TOTAL = 100;
+  var MAX_BYTES = 50 * 1024 * 1024;
+  var POLL_MS = 30000;
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Text in two languages ---------- */
+  var TEXT = {
+    en: {
+      title: 'Polish Language Class Portal', sub: 'Lectures and practice exercises', loading: 'Loading…',
+      login_title: 'Login', login_help: 'Enter your name, surname and PIN.',
+      first: 'Name', last: 'Surname', pin: 'PIN', enter: 'Enter', cancel: 'Cancel',
+      pin_hint: 'First time? Use the PIN your teacher gave you. After that you choose your own PIN.',
+      teacher_login: 'Teacher login', email: 'Email', password: 'Password', sign_in: 'Sign in', back: 'Back',
+      sign_out: 'Sign out', change_pin: 'Change PIN',
+      setpin_title: 'Choose your own PIN',
+      setpin_forced: 'You used the default PIN. Please choose your own PIN (4 to 8 digits). You will use it next time.',
+      setpin_help: 'Enter your current PIN and a new PIN (4 to 8 digits).',
+      old_pin: 'Current PIN', new_pin: 'New PIN', confirm_pin: 'Repeat new PIN', save_pin: 'Save PIN',
+      pin_saved: 'PIN saved.',
+      err_names: 'Please enter name and surname.',
+      err_pin_format: 'The PIN must be 4 to 8 digits.',
+      err_pin_match: 'The two new PINs do not match.',
+      err_pin_same: 'Choose a PIN that is different from the current one.',
+      err_invalid: 'Name, surname or PIN is wrong.',
+      err_locked: 'Too many wrong tries. Please wait 15 minutes and try again.',
+      err_wrong_pin: 'Your current PIN is wrong.',
+      err_network: 'Could not reach the server. Check your internet and try again.',
+      err_teacher_login: 'Email or password is wrong.',
+      err_not_teacher: 'This account is not a teacher account.',
+      session_expired: 'Your session ended. Please log in again.',
+      teacher: 'Teacher',
+      next_class: 'Next live class', next_class_n: 'Next live class: Lecture {n}',
+      date: 'Date', time: 'Time', tba: 'To be announced',
+      join: 'Join Google Meet', link_soon: 'The meeting link will be added soon.',
+      mt_edit: 'Edit meeting (teacher)', mt_lec: 'Lecture number', mt_link: 'Google Meet link',
+      mt_save: 'Save meeting', saved: 'Saved.', saving: 'Saving…',
+      save_fail: 'Could not save. Please try again.', link_https: 'The link must start with https://',
+      t_panel: 'Check exercises', to_check: '{n} to check', f_pending: 'Waiting', f_all: 'All',
+      none_pending: 'Nothing is waiting to be checked.', none_all: 'No exercises have been submitted yet.',
+      lecture: 'Lecture', submitted_on: 'Submitted',
+      approve: 'Mark correct (green)', reject: 'Mark incorrect (red)',
+      grade_fail: 'Could not save the result. Please try again.',
+      students_h: 'Students', no_students: 'No students yet.', default_state: 'Default PIN',
+      reset_pin: 'Reset PIN', delete_student: 'Delete', confirm_again: 'Tap again to confirm',
+      default_pin_h: 'Default PIN for new students (4 to 8 digits)', save: 'Save',
+      pin_reset_done: 'PIN reset to the default PIN.',
+      lectures_h: 'Lectures 1 to 100',
+      st_none: 'Not submitted', st_pending: 'Submitted', st_approved: 'Correct', st_rejected: 'Incorrect',
+      needs_check: 'Needs check',
+      date_tbd: 'Date: to be announced',
+      class_notes: 'Class notes', recording: 'Recording', practice: 'Practice exercise',
+      answer_ph: 'Write your answer here', submit: 'Submit', resubmit: 'Submit again',
+      empty_answer: 'Please write your answer first.',
+      note_pending: 'Submitted. Waiting for the teacher to check it.',
+      note_approved: 'The teacher marked this correct.',
+      note_rejected: 'The teacher marked this incorrect. Fix your answer and submit again.',
+      submit_fail: 'Could not submit. Please try again.',
+      no_rec: 'No recording yet.', open_rec: 'Open recording',
+      rec_file: 'Upload a video or audio file (up to 50 MB)',
+      rec_link: 'Or paste a link (YouTube, Google Drive)',
+      rec_save_link: 'Save link', rec_remove: 'Remove recording', uploading: 'Uploading…',
+      rec_too_large: 'This file is over 50 MB. Upload it to YouTube or Google Drive and paste the link instead.',
+      rec_type: 'Only MP4, WebM, MP3, M4A, AAC, OGG or WAV files are allowed.',
+      rec_fail: 'Could not save the recording. Please try again.',
+      footer: "Ahmadiyya Muslim Jama'at — Tabligh & Ta'lim Initiative",
+      lang_btn: 'اردو'
+    },
+    ur: {
+      title: 'پولش زبان کلاس پورٹل', sub: 'لیکچرز اور مشقیں', loading: 'کھل رہا ہے…',
+      login_title: 'لاگ اِن', login_help: 'اپنا نام، سرنیم اور پن لکھیں۔',
+      first: 'نام', last: 'سرنیم', pin: 'پن', enter: 'داخل ہوں', cancel: 'منسوخ',
+      pin_hint: 'پہلی بار؟ وہ پن استعمال کریں جو استاد نے دیا ہے۔ اس کے بعد آپ اپنا پن خود چنیں گے۔',
+      teacher_login: 'استاد کا لاگ اِن', email: 'ای میل', password: 'پاس ورڈ', sign_in: 'سائن اِن', back: 'واپس',
+      sign_out: 'باہر نکلیں', change_pin: 'پن تبدیل کریں',
+      setpin_title: 'اپنا پن چنیں',
+      setpin_forced: 'آپ نے ڈیفالٹ پن استعمال کیا ہے۔ براہِ کرم اپنا پن (4 سے 8 ہندسے) چنیں۔ اگلی بار یہی پن استعمال ہوگا۔',
+      setpin_help: 'اپنا موجودہ پن اور نیا پن (4 سے 8 ہندسے) لکھیں۔',
+      old_pin: 'موجودہ پن', new_pin: 'نیا پن', confirm_pin: 'نیا پن دوبارہ لکھیں', save_pin: 'پن محفوظ کریں',
+      pin_saved: 'پن محفوظ ہو گیا۔',
+      err_names: 'براہِ کرم نام اور سرنیم لکھیں۔',
+      err_pin_format: 'پن 4 سے 8 ہندسوں کا ہونا چاہیے۔',
+      err_pin_match: 'دونوں نئے پن ایک جیسے نہیں ہیں۔',
+      err_pin_same: 'موجودہ پن سے مختلف پن چنیں۔',
+      err_invalid: 'نام، سرنیم یا پن غلط ہے۔',
+      err_locked: 'بہت زیادہ غلط کوششیں ہو گئیں۔ 15 منٹ انتظار کر کے دوبارہ کوشش کریں۔',
+      err_wrong_pin: 'آپ کا موجودہ پن غلط ہے۔',
+      err_network: 'سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔',
+      err_teacher_login: 'ای میل یا پاس ورڈ غلط ہے۔',
+      err_not_teacher: 'یہ اکاؤنٹ استاد کا اکاؤنٹ نہیں ہے۔',
+      session_expired: 'آپ کا سیشن ختم ہو گیا ہے۔ دوبارہ لاگ اِن کریں۔',
+      teacher: 'استاد',
+      next_class: 'اگلی لائیو کلاس', next_class_n: 'اگلی لائیو کلاس: لیکچر {n}',
+      date: 'تاریخ', time: 'وقت', tba: 'بعد میں بتایا جائے گا',
+      join: 'گوگل میٹ میں شامل ہوں', link_soon: 'میٹنگ کا لنک جلد شامل کیا جائے گا۔',
+      mt_edit: 'میٹنگ تبدیل کریں (استاد)', mt_lec: 'لیکچر نمبر', mt_link: 'گوگل میٹ کا لنک',
+      mt_save: 'میٹنگ محفوظ کریں', saved: 'محفوظ ہو گیا۔', saving: 'محفوظ ہو رہا ہے…',
+      save_fail: 'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔', link_https: 'لنک https:// سے شروع ہونا چاہیے۔',
+      t_panel: 'مشقیں چیک کریں', to_check: '{n} چیک کرنی ہیں', f_pending: 'زیرِ انتظار', f_all: 'سب',
+      none_pending: 'چیک کرنے کے لیے کچھ باقی نہیں۔', none_all: 'ابھی تک کوئی مشق جمع نہیں ہوئی۔',
+      lecture: 'لیکچر', submitted_on: 'جمع کروائی',
+      approve: 'درست قرار دیں (سبز)', reject: 'غلط قرار دیں (سرخ)',
+      grade_fail: 'نتیجہ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
+      students_h: 'طلبہ', no_students: 'ابھی کوئی طالب علم نہیں ہے۔', default_state: 'ڈیفالٹ پن',
+      reset_pin: 'پن ری سیٹ کریں', delete_student: 'حذف کریں', confirm_again: 'تصدیق کے لیے دوبارہ دبائیں',
+      default_pin_h: 'نئے طلبہ کے لیے ڈیفالٹ پن (4 سے 8 ہندسے)', save: 'محفوظ کریں',
+      pin_reset_done: 'پن ڈیفالٹ پن پر ری سیٹ ہو گیا۔',
+      lectures_h: 'لیکچر 1 سے 100',
+      st_none: 'جمع نہیں ہوئی', st_pending: 'جمع ہو گئی', st_approved: 'درست', st_rejected: 'غلط',
+      needs_check: 'چیک کرنی ہے',
+      date_tbd: 'تاریخ: بعد میں بتائی جائے گی',
+      class_notes: 'کلاس نوٹس', recording: 'ریکارڈنگ', practice: 'مشق',
+      answer_ph: 'اپنا جواب یہاں لکھیں', submit: 'جمع کروائیں', resubmit: 'دوبارہ جمع کروائیں',
+      empty_answer: 'پہلے اپنا جواب لکھیں۔',
+      note_pending: 'جمع ہو گئی۔ استاد کے چیک کرنے کا انتظار ہے۔',
+      note_approved: 'استاد نے اسے درست قرار دیا ہے۔',
+      note_rejected: 'استاد نے اسے غلط قرار دیا ہے۔ جواب درست کر کے دوبارہ جمع کروائیں۔',
+      submit_fail: 'جمع نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+      no_rec: 'ابھی کوئی ریکارڈنگ نہیں ہے۔', open_rec: 'ریکارڈنگ کھولیں',
+      rec_file: 'ویڈیو یا آڈیو فائل اپ لوڈ کریں (زیادہ سے زیادہ 50 ایم بی)',
+      rec_link: 'یا لنک لگائیں (یوٹیوب، گوگل ڈرائیو)',
+      rec_save_link: 'لنک محفوظ کریں', rec_remove: 'ریکارڈنگ ہٹائیں', uploading: 'اپ لوڈ ہو رہی ہے…',
+      rec_too_large: 'یہ فائل 50 ایم بی سے بڑی ہے۔ اسے یوٹیوب یا گوگل ڈرائیو پر اپ لوڈ کر کے لنک لگائیں۔',
+      rec_type: 'صرف MP4، WebM، MP3، M4A، AAC، OGG یا WAV فائلیں قبول ہیں۔',
+      rec_fail: 'ریکارڈنگ محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+      footer: 'احمدیہ مسلم جماعت — تبلیغ اور تعلیم کا اقدام',
+      lang_btn: 'English'
+    }
+  };
+
+  var state = {
+    lang: 'en', ready: false,
+    token: null, isTeacher: false,
+    me: null, meeting: null, rec: {}, students: [],
+    open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, busy: new Set(),
+    filter: 'pending', showTLogin: false, changingPin: false, loginPin: '',
+    noticeKey: '', sig: '', refreshing: false, meetingDirty: false, confirmKey: '', spShown: false
+  };
+  try { var sl = localStorage.getItem('lang'); if (sl === 'ur' || sl === 'en') state.lang = sl; } catch (_) {}
+
+  function t(key, vars) {
+    var s = (TEXT[state.lang] && TEXT[state.lang][key]) || TEXT.en[key] || key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.replace('{' + k + '}', vars[k]); });
+    return s;
+  }
+
+  function h(tag, props) {
+    var e = document.createElement(tag);
+    var p = props || {};
+    Object.keys(p).forEach(function (k) {
+      var v = p[k];
+      if (v == null || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var kids = [].concat(arguments[i]);
+      for (var j = 0; j < kids.length; j++) {
+        var c = kids[j];
+        if (c == null || c === false) continue;
+        e.append(c.nodeType ? c : document.createTextNode(String(c)));
+      }
+    }
+    return e;
+  }
+
+  /* ---------- Talking to Supabase ---------- */
+
+  var tsess = null;
+  try { tsess = JSON.parse(localStorage.getItem('tsess') || 'null'); } catch (_) { tsess = null; }
+  function saveTS(s) {
+    tsess = s;
+    try { if (s) localStorage.setItem('tsess', JSON.stringify(s)); else localStorage.removeItem('tsess'); } catch (_) {}
+  }
+  function storeTokens(j) {
+    saveTS({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 });
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { apikey: KEY };
+    Object.keys(opts.headers || {}).forEach(function (k) { headers[k] = opts.headers[k]; });
+    return fetch(BASE + path, { method: opts.method || 'GET', headers: headers, body: opts.body });
+  }
+  async function teacherToken() {
+    if (!tsess) return null;
+    if (tsess.exp - 60000 > Date.now()) return tsess.access;
+    var res = await api('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: tsess.refresh })
+    });
+    if (!res.ok) { saveTS(null); return null; }
+    storeTokens(await res.json());
+    return tsess.access;
+  }
+  async function rpc(fn, args, asTeacher) {
+    var headers = { 'Content-Type': 'application/json' };
+    if (asTeacher) {
+      var tok = await teacherToken();
+      if (!tok) { var ae = new Error('auth'); ae.status = 401; throw ae; }
+      headers.Authorization = 'Bearer ' + tok;
+    }
+    var res = await api('/rest/v1/rpc/' + fn, { method: 'POST', headers: headers, body: JSON.stringify(args || {}) });
+    var data = null;
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok) { var e = new Error('http ' + res.status); e.status = res.status; e.data = data; throw e; }
+    return data;
+  }
+  function isNetworkError(e) { return !e || e.status == null; }
+
+  /* ---------- Small helpers ---------- */
+
+  function statusOf(ans, gr) {
+    if (!ans) return 'none';
+    if (gr && gr.rev === ans.rev && (gr.status === 'approved' || gr.status === 'rejected')) return gr.status;
+    return 'pending';
+  }
+  var STKEY = { none: 'st_none', pending: 'st_pending', approved: 'st_approved', rejected: 'st_rejected' };
+  function locale() { return state.lang === 'ur' ? 'ur-PK' : 'en-GB'; }
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function fmtAt(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' });
+  }
+  function validPin(p) { return /^[0-9]{4,8}$/.test(p || ''); }
+  function recUrl(path) { return BASE + '/storage/v1/object/public/recordings/' + encodeURIComponent(path); }
+  function isAudio(name) { return /\.(mp3|m4a|aac|ogg|wav)$/i.test(name || ''); }
+  function showNotice(key) { state.noticeKey = key || ''; renderNotice(); }
+  function renderNotice() {
+    var n = $('notice');
+    n.textContent = state.noticeKey ? t(state.noticeKey) : '';
+    n.hidden = !state.noticeKey;
+  }
+
+  /* ---------- Views ---------- */
+
+  function currentView() {
+    if (!state.ready) return 'loading';
+    if (state.isTeacher) return 'portal';
+    if (state.token && state.me) return (state.me.must_change || state.changingPin) ? 'setpin' : 'portal';
+    return state.showTLogin ? 'tlogin' : 'login';
+  }
+
+  function applyStatic() {
+    document.documentElement.setAttribute('lang', state.lang);
+    document.documentElement.setAttribute('dir', state.lang === 'ur' ? 'rtl' : 'ltr');
+    document.querySelectorAll('[data-i]').forEach(function (e) { e.textContent = t(e.getAttribute('data-i')); });
+    $('lang').textContent = t('lang_btn');
+    document.title = t('title');
+  }
+
+  function renderAll() {
+    var v = currentView();
+    ['loading', 'login', 'tlogin', 'setpin', 'portal'].forEach(function (id) { $(id).hidden = (id !== v); });
+    renderNotice();
+    if (v === 'setpin') renderSetPin(); else state.spShown = false;
+    if (v !== 'portal') return;
+    $('who-name').textContent = state.isTeacher ? t('teacher') : (state.me.name || '');
+    $('change-pin').hidden = state.isTeacher;
+    $('teacher').hidden = !state.isTeacher;
+    $('mt-edit').hidden = !state.isTeacher;
+    renderMeeting();
+    if (state.isTeacher) { renderTeacher(); renderStudents(); }
+    renderTimeline();
+  }
+
+  function renderSetPin() {
+    var forced = !!(state.me && state.me.must_change);
+    var needOld = !forced || !state.loginPin;
+    $('sp-title').textContent = t('setpin_title');
+    $('sp-help').textContent = t(forced ? 'setpin_forced' : 'setpin_help');
+    $('sp-old-box').hidden = !needOld;
+    $('sp-cancel').hidden = forced;
+    if (!state.spShown) {
+      state.spShown = true;
+      ['sp-old', 'sp-new', 'sp-new2'].forEach(function (id) { $(id).value = ''; });
+      $('sp-err').textContent = '';
+      setTimeout(function () { try { $(needOld ? 'sp-old' : 'sp-new').focus(); } catch (_) {} }, 0);
+    }
+  }
+
+  function renderMeeting() {
+    var m = state.meeting || {};
+    var d = fmtDate(m.date);
+    var tm = /^\d{2}:\d{2}/.test(m.time || '') ? m.time.slice(0, 5) : null;
+    $('mt-title').textContent = m.lecture ? t('next_class_n', { n: m.lecture }) : t('next_class');
+    $('mt-meta').textContent = t('date') + ': ' + (d || t('tba')) + '  |  ' + t('time') + ': ' + (tm || t('tba'));
+    var link = (typeof m.link === 'string' && m.link.indexOf('https://') === 0) ? m.link : null;
+    var slot = $('mt-link-slot');
+    if (link) {
+      slot.replaceChildren(h('a', { class: 'btn meet', href: link, target: '_blank', rel: 'noopener noreferrer', text: t('join') }));
+    } else {
+      slot.replaceChildren(
+        h('button', { class: 'btn meet', type: 'button', disabled: true, text: t('join') }),
+        h('div', { class: 'hint', text: t('link_soon') })
+      );
+    }
+    if (!state.meetingDirty) {
+      $('mt-lec').value = m.lecture || '';
+      $('mt-date').value = m.date || '';
+      $('mt-time').value = tm || '';
+      $('mt-link').value = m.link || '';
+    }
+  }
+
+  function teacherItems() {
+    var items = [];
+    state.students.forEach(function (s) {
+      var a = s.answers || {}, g = s.grades || {};
+      Object.keys(a).forEach(function (n) {
+        items.push({ uid: s.id, name: (s.first + ' ' + s.last).trim(), n: +n, s: a[n], st: statusOf(a[n], g[n]) });
+      });
+    });
+    var order = { pending: 0, rejected: 1, approved: 2 };
+    items.sort(function (x, y) { return (order[x.st] - order[y.st]) || x.name.localeCompare(y.name) || (x.n - y.n); });
+    return items;
+  }
+
+  function renderTeacher() {
+    var items = teacherItems();
+    var pend = items.filter(function (i) { return i.st === 'pending'; }).length;
+    $('t-count').textContent = t('to_check', { n: pend });
+    $('f-pending').setAttribute('aria-pressed', String(state.filter === 'pending'));
+    $('f-all').setAttribute('aria-pressed', String(state.filter === 'all'));
+    var list = items.filter(function (i) { return state.filter === 'all' || i.st === 'pending'; });
+    var box = $('t-list');
+    box.replaceChildren();
+    if (!list.length) {
+      box.append(h('p', { class: 'muted', text: t(state.filter === 'all' ? 'none_all' : 'none_pending') }));
+      return;
+    }
+    list.forEach(function (i) {
+      var busy = state.busy.has(i.uid + '/' + i.n);
+      var label = i.st === 'pending' ? t('needs_check') : t(STKEY[i.st]);
+      box.append(h('div', { class: 'sc' },
+        h('div', { class: 'sc-top' },
+          h('strong', { text: i.name }), h('span', { class: 'muted', text: '·' }),
+          h('strong', { text: t('lecture') + ' ' + i.n }),
+          h('span', { class: 'pill ' + i.st, text: label })),
+        h('div', { class: 'muted small', text: t('submitted_on') + ': ' + fmtAt(i.s.at) }),
+        h('div', { class: 'answer-view', text: i.s.answer || '' }),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn ok sm', type: 'button', disabled: busy || i.st === 'approved', onclick: function () { grade(i, 'approved'); }, text: t('approve') }),
+          h('button', { class: 'btn bad sm', type: 'button', disabled: busy || i.st === 'rejected', onclick: function () { grade(i, 'rejected'); }, text: t('reject') }))
+      ));
+    });
+  }
+
+  function renderStudents() {
+    var box = $('stu-list');
+    box.replaceChildren();
+    if (!state.students.length) { box.append(h('p', { class: 'muted small', text: t('no_students') })); return; }
+    state.students.forEach(function (s) {
+      var rk = 'reset:' + s.id, dk = 'del:' + s.id;
+      box.append(h('div', { class: 'stu-row' },
+        h('div', { class: 'stu-name' },
+          h('strong', { text: (s.first + ' ' + s.last).trim() }),
+          s.must_change ? h('span', { class: 'pill', text: t('default_state') }) : null),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: function () { askConfirm(rk, function () { resetPin(s); }); },
+            text: state.confirmKey === rk ? t('confirm_again') : t('reset_pin') }),
+          h('button', { class: 'btn bad sm', type: 'button', onclick: function () { askConfirm(dk, function () { deleteStudent(s); }); },
+            text: state.confirmKey === dk ? t('confirm_again') : t('delete_student') }))
+      ));
+    });
+  }
+
+  var confirmTimer = null;
+  function askConfirm(key, action) {
+    if (state.confirmKey === key) { state.confirmKey = ''; clearTimeout(confirmTimer); renderStudents(); action(); return; }
+    state.confirmKey = key;
+    renderStudents();
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(function () { state.confirmKey = ''; renderStudents(); }, 4000);
+  }
+
+  function withFocus(fn) {
+    var a = document.activeElement;
+    var id = a && a.id;
+    var s = null, e = null;
+    if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && (a.type === 'text' || a.type === 'url')))) {
+      try { s = a.selectionStart; e = a.selectionEnd; } catch (_) {}
+    }
+    fn();
+    if (id) {
+      var n = document.getElementById(id);
+      if (n) {
+        n.focus({ preventScroll: true });
+        if (s != null && n.setSelectionRange) { try { n.setSelectionRange(s, e); } catch (_) {} }
+      }
+    }
+  }
+
+  function pendingMap() {
+    var m = {};
+    if (state.isTeacher) teacherItems().forEach(function (i) { if (i.st === 'pending') m[i.n] = (m[i.n] || 0) + 1; });
+    return m;
+  }
+
+  function renderTimeline() {
+    if (currentView() !== 'portal') return;
+    var pm = pendingMap();
+    var frag = document.createDocumentFragment();
+    for (var n = 1; n <= TOTAL; n++) frag.append(lectureItem(n, pm));
+    withFocus(function () { $('timeline').replaceChildren(frag); });
+  }
+
+  function renderTimelineItem(n) {
+    var old = document.querySelector('.tl-item[data-n="' + n + '"]');
+    if (!old) return;
+    var fresh = lectureItem(n, pendingMap());
+    withFocus(function () { old.replaceWith(fresh); });
+  }
+
+  function lectureItem(n, pm) {
+    var teacher = state.isTeacher;
+    var ans = (!teacher && state.me && state.me.lectures) ? state.me.lectures[n] : null;
+    var st = 'none', pill = '';
+    if (teacher) {
+      var c = pm[n] || 0;
+      if (c > 0) { st = 'pending'; pill = t('to_check', { n: c }); }
+    } else {
+      st = statusOf(ans, state.me && state.me.grades ? state.me.grades[n] : null);
+      pill = t(STKEY[st]);
+    }
+    var open = state.open.has(n);
+    var dd = h('div', { class: 'dropdown', id: 'dd-' + n, hidden: !open },
+      h('div', { class: 'sub' }, h('h5', { text: t('class_notes') }), h('div', { class: 'ph' })),
+      recordingBox(n, open),
+      exerciseBox(n, st, ans)
+    );
+    var node = h('button', { class: 'node ' + st, type: 'button', 'aria-expanded': String(open), 'aria-controls': 'dd-' + n, 'aria-label': t('lecture') + ' ' + n, text: String(n) });
+    var head = h('button', { class: 'lhead', type: 'button', 'aria-expanded': String(open) },
+      h('div', {}, h('h4', { text: t('lecture') + ' ' + n }), h('div', { class: 'ldate', text: t('date_tbd') })),
+      pill ? h('span', { class: 'pill ' + st, text: pill }) : null
+    );
+    var toggle = function () {
+      if (state.open.has(n)) state.open.delete(n); else state.open.add(n);
+      renderTimelineItem(n);
+    };
+    node.addEventListener('click', toggle);
+    head.addEventListener('click', toggle);
+    return h('div', { class: 'tl-item', 'data-n': n }, node, h('div', { class: 'lbox' }, head, dd));
+  }
+
+  function recordingBox(n, open) {
+    var rec = state.rec[n];
+    var box = h('div', { class: 'sub' }, h('h5', { text: t('recording') }));
+    var any = false;
+    if (rec && rec.path) {
+      any = true;
+      if (open) {
+        var media = isAudio(rec.path) ? 'audio' : 'video';
+        box.append(h(media, { class: 'vid', controls: true, preload: 'metadata', playsinline: true, src: recUrl(rec.path) }));
+      } else {
+        box.append(h('div', { class: 'muted small', text: rec.name || '' }));
+      }
+    }
+    if (rec && typeof rec.link === 'string' && rec.link.indexOf('https://') === 0) {
+      box.append(h('a', { class: 'btn ghost sm', href: rec.link, target: '_blank', rel: 'noopener noreferrer', text: t('open_rec') }));
+      any = true;
+    }
+    if (!any) box.append(h('div', { class: 'ph msg', text: t('no_rec') }));
+    if (state.isTeacher) box.append(recordingControls(n, rec));
+    return box;
+  }
+
+  function recordingControls(n, rec) {
+    var file = h('input', { id: 'rf-' + n, type: 'file', accept: 'video/mp4,video/webm,audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,.mp4,.webm,.mp3,.m4a,.aac,.ogg,.wav' });
+    file.addEventListener('change', function () { if (file.files && file.files[0]) uploadRec(n, file.files[0]); });
+    var link = h('input', { id: 'rl-' + n, type: 'url', placeholder: 'https://', dir: 'ltr', 'aria-label': t('rec_link') });
+    link.value = state.linkDrafts[n] !== undefined ? state.linkDrafts[n] : ((rec && rec.link) || '');
+    link.addEventListener('input', function () { state.linkDrafts[n] = link.value; });
+    var busy = state.busy.has('rec' + n);
+    var kids = [
+      h('div', {}, h('label', { for: 'rf-' + n, text: t('rec_file') }), file),
+      h('div', {}, h('label', { for: 'rl-' + n, text: t('rec_link') }),
+        h('div', { class: 'rec-row' }, link, h('button', { class: 'btn sm', type: 'button', disabled: busy, text: t('rec_save_link'), onclick: function () { saveRecLink(n); } })))
+    ];
+    if (rec) kids.push(h('div', {}, h('button', { class: 'btn bad sm', type: 'button', disabled: busy, text: t('rec_remove'), onclick: function () { removeRec(n); } })));
+    kids.push(h('div', { class: 'rec-msg', id: 'rm-' + n, role: 'status', text: state.recMsg[n] || '' }));
+    return h('div', { class: 'rec-edit' }, kids);
+  }
+
+  function exerciseBox(n, st, ans) {
+    var box = h('div', { class: 'sub ex ' + (st === 'approved' ? 'ok' : st === 'rejected' ? 'bad' : '') }, h('h5', { text: t('practice') }));
+    if (state.isTeacher) { box.append(h('div', { class: 'ph' })); return box; }
+    var editable = st === 'none' || st === 'rejected';
+    var ta = h('textarea', { id: 'ans-' + n, placeholder: t('answer_ph'), maxlength: '5000', 'aria-label': t('lecture') + ' ' + n });
+    ta.value = state.drafts[n] !== undefined ? state.drafts[n] : (ans ? ans.answer || '' : '');
+    if (!editable) ta.readOnly = true;
+    var err = h('div', { class: 'err', id: 'err-' + n, role: 'alert', text: state.errs[n] || '' });
+    ta.addEventListener('input', function () { state.drafts[n] = ta.value; state.errs[n] = ''; err.textContent = ''; });
+    box.append(ta);
+    if (editable) {
+      var btn = h('button', { class: 'btn', type: 'button', id: 'sub-' + n, text: t(st === 'rejected' ? 'resubmit' : 'submit') });
+      btn.addEventListener('click', function () { submitExercise(n, btn); });
+      box.append(btn);
+    }
+    var noteKey = { pending: 'note_pending', approved: 'note_approved', rejected: 'note_rejected' }[st];
+    if (noteKey) box.append(h('div', { class: 'note', text: t(noteKey) }));
+    box.append(err);
+    return box;
+  }
+
+  /* ---------- Loading data ---------- */
+
+  function applyData(d) {
+    state.meeting = d.meeting || null;
+    state.rec = d.recordings || {};
+    if (state.isTeacher) {
+      state.students = d.students || [];
+    } else {
+      state.me = { name: d.name, must_change: !!d.must_change, lectures: d.answers || {}, grades: d.grades || {} };
+    }
+  }
+
+  async function refresh(force, silent) {
+    if (state.refreshing) return;
+    if (!state.isTeacher && !state.token) return;
+    state.refreshing = true;
+    try {
+      var d;
+      if (state.isTeacher) {
+        d = await rpc('teacher_overview', {}, true);
+      } else {
+        d = await rpc('get_portal', { p_token: state.token });
+        if (!d || !d.ok) { clearStudent(); showNotice('session_expired'); renderAll(); return; }
+      }
+      var sig = JSON.stringify(d);
+      if (!force && sig === state.sig) return;
+      state.sig = sig;
+      applyData(d);
+      if (state.noticeKey === 'err_network') state.noticeKey = '';
+      renderAll();
+    } catch (e) {
+      if (state.isTeacher && !isNetworkError(e) && (e.status === 401 || e.status === 403)) { teacherSignOut(); showNotice('session_expired'); }
+      else if (!silent) showNotice('err_network');
+    } finally {
+      state.refreshing = false;
+    }
+  }
+
+  function clearStudent() {
+    state.token = null; state.me = null; state.sig = ''; state.loginPin = ''; state.changingPin = false;
+    try { localStorage.removeItem('stoken'); } catch (_) {}
+  }
+  function teacherSignOut() {
+    saveTS(null);
+    state.isTeacher = false; state.students = []; state.sig = ''; state.meeting = null; state.rec = {};
+    renderAll();
+  }
+
+  /* ---------- Actions ---------- */
+
+  function setErr(n, key) {
+    state.errs[n] = key ? t(key) : '';
+    var el = $('err-' + n);
+    if (el) el.textContent = state.errs[n];
+  }
+
+  async function submitExercise(n, btn) {
+    var ta = $('ans-' + n);
+    var text = (state.drafts[n] !== undefined ? state.drafts[n] : (ta ? ta.value : '')).trim();
+    if (!text) { setErr(n, 'empty_answer'); return; }
+    btn.disabled = true;
+    try {
+      var r = await rpc('student_submit', { p_token: state.token, p_lecture: n, p_answer: text });
+      if (r && r.ok) {
+        delete state.drafts[n]; state.errs[n] = ''; state.open.add(n);
+        await refresh(true);
+        renderTimelineItem(n);
+      } else if (r && r.error === 'session') {
+        clearStudent(); showNotice('session_expired'); renderAll();
+      } else {
+        setErr(n, 'submit_fail'); btn.disabled = false;
+        if (r && r.error === 'locked') refresh(true);
+      }
+    } catch (e) {
+      setErr(n, isNetworkError(e) ? 'err_network' : 'submit_fail'); btn.disabled = false;
+    }
+  }
+
+  async function grade(i, status) {
+    var key = i.uid + '/' + i.n;
+    if (state.busy.has(key)) return;
+    state.busy.add(key);
+    $('t-msg').textContent = '';
+    renderTeacher();
+    try {
+      var r = await rpc('teacher_grade', { p_student: i.uid, p_lecture: i.n, p_status: status }, true);
+      if (!r || !r.ok) throw new Error('grade');
+      await refresh(true);
+    } catch (e) {
+      $('t-msg').textContent = t('grade_fail');
+    } finally {
+      state.busy.delete(key);
+      renderTeacher();
+    }
+  }
+
+  function setRecMsg(n, key) {
+    state.recMsg[n] = key ? t(key) : '';
+    var el = $('rm-' + n);
+    if (el) el.textContent = state.recMsg[n];
+  }
+  var TYPES = { mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', wav: 'audio/wav' };
+
+  async function uploadRec(n, file) {
+    var ext = ((file.name || '').split('.').pop() || '').toLowerCase();
+    if (!TYPES[ext]) { setRecMsg(n, 'rec_type'); return; }
+    if (file.size > MAX_BYTES) { setRecMsg(n, 'rec_too_large'); return; }
+    var rnd = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(6)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    var path = 'lecture-' + n + '-' + rnd + '.' + ext;
+    var old = state.rec[n];
+    state.busy.add('rec' + n);
+    setRecMsg(n, 'uploading');
+    try {
+      var tok = await teacherToken();
+      if (!tok) throw Object.assign(new Error('auth'), { status: 401 });
+      var res = await api('/storage/v1/object/recordings/' + path, {
+        method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': TYPES[ext], 'x-upsert': 'false' }, body: file
+      });
+      if (!res.ok) { setRecMsg(n, res.status === 413 ? 'rec_too_large' : 'rec_fail'); return; }
+      var li = $('rl-' + n);
+      var keepLink = (li && /^https:\/\//.test(li.value.trim())) ? li.value.trim() : ((old && old.link) || '');
+      var r = await rpc('teacher_set_recording', { p_lecture: n, p_link: keepLink, p_file_path: path, p_file_name: file.name || '' }, true);
+      if (!r || !r.ok) { await deleteObject(path); setRecMsg(n, 'rec_fail'); return; }
+      if (old && old.path) await deleteObject(old.path);
+      setRecMsg(n, 'saved');
+      await refresh(true);
+    } catch (e) {
+      setRecMsg(n, isNetworkError(e) ? 'err_network' : 'rec_fail');
+    } finally {
+      state.busy.delete('rec' + n);
+    }
+  }
+  async function deleteObject(path) {
+    try {
+      var tok = await teacherToken();
+      if (tok) await api('/storage/v1/object/recordings/' + path, { method: 'DELETE', headers: { Authorization: 'Bearer ' + tok } });
+    } catch (_) {}
+  }
+
+  async function saveRecLink(n) {
+    var el = $('rl-' + n);
+    var v = ((el && el.value) || '').trim();
+    if (v && v.indexOf('https://') !== 0) { setRecMsg(n, 'link_https'); return; }
+    var old = state.rec[n] || {};
+    state.busy.add('rec' + n);
+    setRecMsg(n, 'saving');
+    try {
+      var r = await rpc('teacher_set_recording', { p_lecture: n, p_link: v, p_file_path: old.path || '', p_file_name: old.name || '' }, true);
+      if (!r || !r.ok) throw new Error('rec');
+      delete state.linkDrafts[n];
+      setRecMsg(n, 'saved');
+      await refresh(true);
+    } catch (e) {
+      setRecMsg(n, isNetworkError(e) ? 'err_network' : 'rec_fail');
+    } finally {
+      state.busy.delete('rec' + n);
+    }
+  }
+
+  async function removeRec(n) {
+    var old = state.rec[n];
+    if (!old) return;
+    state.busy.add('rec' + n);
+    try {
+      var r = await rpc('teacher_set_recording', { p_lecture: n, p_link: '', p_file_path: '', p_file_name: '' }, true);
+      if (!r || !r.ok) throw new Error('rec');
+      if (old.path) await deleteObject(old.path);
+      delete state.linkDrafts[n];
+      setRecMsg(n, '');
+      await refresh(true);
+    } catch (e) {
+      setRecMsg(n, isNetworkError(e) ? 'err_network' : 'rec_fail');
+    } finally {
+      state.busy.delete('rec' + n);
+    }
+  }
+
+  async function resetPin(s) {
+    try {
+      await rpc('teacher_reset_pin', { p_student: s.id }, true);
+      await refresh(true);
+      $('dp-msg').textContent = t('pin_reset_done');
+    } catch (e) { $('dp-msg').textContent = t(isNetworkError(e) ? 'err_network' : 'save_fail'); }
+  }
+  async function deleteStudent(s) {
+    try {
+      await rpc('teacher_delete_student', { p_student: s.id }, true);
+      await refresh(true);
+    } catch (e) { $('dp-msg').textContent = t(isNetworkError(e) ? 'err_network' : 'save_fail'); }
+  }
+  async function onDefaultPin(ev) {
+    ev.preventDefault();
+    var v = $('dp-pin').value.trim();
+    var msg = $('dp-msg');
+    if (!validPin(v)) { msg.textContent = t('err_pin_format'); return; }
+    try {
+      var r = await rpc('teacher_set_default_pin', { p_pin: v }, true);
+      if (!r || !r.ok) throw new Error('pin');
+      $('dp-pin').value = '';
+      msg.textContent = t('saved');
+    } catch (e) { msg.textContent = t(isNetworkError(e) ? 'err_network' : 'save_fail'); }
+  }
+
+  async function onLogin(ev) {
+    ev.preventDefault();
+    var f = $('first').value.trim(), l = $('last').value.trim(), pin = $('pin').value.trim();
+    var err = $('login-err');
+    if (!f || !l) { err.textContent = t('err_names'); return; }
+    if (!validPin(pin)) { err.textContent = t('err_pin_format'); return; }
+    err.textContent = '';
+    $('login-go').disabled = true;
+    try {
+      var r = await rpc('student_login', { p_first: f, p_last: l, p_pin: pin });
+      if (!r || !r.ok) {
+        err.textContent = t(r && r.error === 'locked' ? 'err_locked' : r && r.error === 'bad_pin' ? 'err_pin_format' : 'err_invalid');
+      } else {
+        state.token = r.token;
+        try { localStorage.setItem('stoken', r.token); } catch (_) {}
+        state.loginPin = pin;
+        state.sig = '';
+        state.noticeKey = '';
+        $('pin').value = '';
+        await refresh(true);
+        if (!state.me) throw new Error('load');
+      }
+    } catch (e) {
+      err.textContent = t(isNetworkError(e) ? 'err_network' : 'err_invalid');
+    } finally {
+      $('login-go').disabled = false;
+    }
+  }
+
+  async function onTeacherLogin(ev) {
+    ev.preventDefault();
+    var email = $('t-email').value.trim(), pass = $('t-pass').value;
+    var err = $('tlogin-err');
+    if (!email || !pass) { err.textContent = t('err_teacher_login'); return; }
+    err.textContent = '';
+    $('tlogin-go').disabled = true;
+    try {
+      var res = await api('/auth/v1/token?grant_type=password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pass })
+      });
+      if (!res.ok) { err.textContent = t('err_teacher_login'); return; }
+      storeTokens(await res.json());
+      try { await rpc('teacher_overview', {}, true); }
+      catch (e) {
+        if (isNetworkError(e)) throw e;
+        saveTS(null); err.textContent = t('err_not_teacher'); return;
+      }
+      $('t-pass').value = '';
+      state.isTeacher = true; state.showTLogin = false; state.sig = ''; state.noticeKey = '';
+      await refresh(true);
+    } catch (e) {
+      err.textContent = t('err_network');
+    } finally {
+      $('tlogin-go').disabled = false;
+    }
+  }
+
+  async function onSetPin(ev) {
+    ev.preventDefault();
+    var forced = !!(state.me && state.me.must_change);
+    var needOld = !forced || !state.loginPin;
+    var old = needOld ? $('sp-old').value.trim() : state.loginPin;
+    var n1 = $('sp-new').value.trim(), n2 = $('sp-new2').value.trim();
+    var err = $('sp-err');
+    if (!validPin(old) || !validPin(n1)) { err.textContent = t('err_pin_format'); return; }
+    if (n1 !== n2) { err.textContent = t('err_pin_match'); return; }
+    if (n1 === old) { err.textContent = t('err_pin_same'); return; }
+    err.textContent = '';
+    $('sp-go').disabled = true;
+    try {
+      var r = await rpc('student_change_pin', { p_token: state.token, p_old: old, p_new: n1 });
+      if (r && r.ok) {
+        state.me.must_change = false; state.changingPin = false; state.loginPin = '';
+        state.sig = '';
+        renderAll();
+      } else if (r && r.error === 'session') {
+        clearStudent(); showNotice('session_expired'); renderAll();
+      } else {
+        err.textContent = t(r && r.error === 'locked' ? 'err_locked' : r && r.error === 'wrong_pin' ? 'err_wrong_pin' : 'err_pin_format');
+      }
+    } catch (e) {
+      err.textContent = t(isNetworkError(e) ? 'err_network' : 'err_pin_format');
+    } finally {
+      $('sp-go').disabled = false;
+    }
+  }
+
+  async function onSaveMeeting(ev) {
+    ev.preventDefault();
+    var msg = $('mt-msg');
+    var link = $('mt-link').value.trim();
+    if (link && link.indexOf('https://') !== 0) { msg.textContent = t('link_https'); return; }
+    var lec = parseInt($('mt-lec').value, 10);
+    msg.textContent = t('saving');
+    try {
+      var r = await rpc('teacher_set_meeting', {
+        p_lecture: (lec >= 1 && lec <= TOTAL) ? lec : null, p_date: $('mt-date').value || '', p_time: $('mt-time').value || '', p_link: link
+      }, true);
+      if (!r || !r.ok) throw new Error('mt');
+      state.meetingDirty = false;
+      msg.textContent = t('saved');
+      await refresh(true);
+    } catch (e) {
+      msg.textContent = t(isNetworkError(e) ? 'err_network' : 'save_fail');
+    }
+  }
+
+  async function onSignOut() {
+    if (state.isTeacher) { teacherSignOut(); return; }
+    var tok = state.token;
+    clearStudent(); renderAll();
+    try { await rpc('student_logout', { p_token: tok }); } catch (_) {}
+  }
+
+  function setLang(code) {
+    state.lang = code;
+    try { localStorage.setItem('lang', code); } catch (_) {}
+    applyStatic();
+    ['mt-msg', 'login-err', 'tlogin-err', 'sp-err', 'dp-msg', 't-msg'].forEach(function (id) { $(id).textContent = ''; });
+    renderAll();
+  }
+
+  /* ---------- Start ---------- */
+
+  async function boot() {
+    try { state.token = localStorage.getItem('stoken') || null; } catch (_) {}
+    state.isTeacher = !!tsess;
+    if (state.isTeacher || state.token) {
+      try { await refresh(true, true); } catch (_) {}
+      if (!state.isTeacher && state.token && !state.me && !state.noticeKey) showNotice('err_network');
+    }
+    state.ready = true;
+    renderAll();
+    setInterval(function () { if (!document.hidden) refresh(false, true); }, POLL_MS);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(false, true); });
+  }
+
+  applyStatic();
+  $('lang').addEventListener('click', function () { setLang(state.lang === 'en' ? 'ur' : 'en'); });
+  $('login-form').addEventListener('submit', onLogin);
+  $('to-teacher').addEventListener('click', function () { state.showTLogin = true; renderAll(); });
+  $('tlogin-form').addEventListener('submit', onTeacherLogin);
+  $('tlogin-back').addEventListener('click', function () { state.showTLogin = false; renderAll(); });
+  $('setpin-form').addEventListener('submit', onSetPin);
+  $('sp-cancel').addEventListener('click', function () { state.changingPin = false; renderAll(); });
+  $('change-pin').addEventListener('click', function () { state.changingPin = true; state.spShown = false; renderAll(); });
+  $('sign-out').addEventListener('click', onSignOut);
+  $('mt-form').addEventListener('submit', onSaveMeeting);
+  $('dp-form').addEventListener('submit', onDefaultPin);
+  ['mt-lec', 'mt-date', 'mt-time', 'mt-link'].forEach(function (id) {
+    $(id).addEventListener('input', function () { state.meetingDirty = true; $('mt-msg').textContent = ''; });
+  });
+  $('f-pending').addEventListener('click', function () { state.filter = 'pending'; renderTeacher(); });
+  $('f-all').addEventListener('click', function () { state.filter = 'all'; renderTeacher(); });
+
+  boot();
+})();
+</script>
+
+</body>
+</html>
