@@ -260,6 +260,12 @@ footer { text-align: center; padding-block: 1.4rem; color: var(--muted); font-si
 .edit .dp-form { display: flex; gap: .7rem; align-items: flex-end; flex-wrap: wrap; margin-top: 1rem; }
 .dp-form > div { flex: 1 1 220px; }
 details#stu-box { margin-top: 1rem; }
+.content-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; }
+.content-text a { color: var(--heading); text-decoration: underline; }
+.ex-q { background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: .75rem .9rem; }
+.ce-box { display: flex; flex-direction: column; gap: .6rem; }
+textarea.ce { min-height: 140px; }
+.row { align-items: center; }
 </style>
 <script>
 /* Public settings. The publishable key is meant to be public. Never put the service_role key or the database password here. */
@@ -479,6 +485,8 @@ window.PORTAL = {
       needs_check: 'Needs check',
       date_tbd: 'Date: to be announced',
       class_notes: 'Class notes', recording: 'Recording', practice: 'Practice exercise',
+      notes_ph: 'Write the class notes here. Links starting with https:// become clickable.', exercise_ph: 'Write the exercise for the students here.',
+      no_notes: 'No notes yet.', no_exercise: 'No exercise has been added yet.',
       answer_ph: 'Write your answer here', submit: 'Submit', resubmit: 'Submit again',
       empty_answer: 'Please write your answer first.',
       note_pending: 'Submitted. Waiting for the teacher to check it.',
@@ -539,6 +547,8 @@ window.PORTAL = {
       needs_check: 'چیک کرنی ہے',
       date_tbd: 'تاریخ: بعد میں بتائی جائے گی',
       class_notes: 'کلاس نوٹس', recording: 'ریکارڈنگ', practice: 'مشق',
+      notes_ph: 'کلاس نوٹس یہاں لکھیں۔ https:// سے شروع ہونے والے لنک کلک کے قابل بن جاتے ہیں۔', exercise_ph: 'طلبہ کے لیے مشق یہاں لکھیں۔',
+      no_notes: 'ابھی کوئی نوٹس نہیں ہیں۔', no_exercise: 'ابھی کوئی مشق شامل نہیں کی گئی۔',
       answer_ph: 'اپنا جواب یہاں لکھیں', submit: 'جمع کروائیں', resubmit: 'دوبارہ جمع کروائیں',
       empty_answer: 'پہلے اپنا جواب لکھیں۔',
       note_pending: 'جمع ہو گئی۔ استاد کے چیک کرنے کا انتظار ہے۔',
@@ -560,8 +570,8 @@ window.PORTAL = {
   var state = {
     lang: 'en', ready: false,
     token: null, isTeacher: false,
-    me: null, meeting: null, rec: {}, students: [],
-    open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, busy: new Set(),
+    me: null, meeting: null, rec: {}, content: {}, students: [],
+    open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, contentDrafts: {}, contentMsg: {}, busy: new Set(),
     filter: 'pending', showTLogin: false, changingPin: false, loginPin: '',
     noticeKey: '', sig: '', refreshing: false, meetingDirty: false, confirmKey: '', spShown: false
   };
@@ -859,7 +869,7 @@ window.PORTAL = {
     }
     var open = state.open.has(n);
     var dd = h('div', { class: 'dropdown', id: 'dd-' + n, hidden: !open },
-      h('div', { class: 'sub' }, h('h5', { text: t('class_notes') }), h('div', { class: 'ph' })),
+      notesBox(n),
       recordingBox(n, open),
       exerciseBox(n, st, ans)
     );
@@ -875,6 +885,69 @@ window.PORTAL = {
     node.addEventListener('click', toggle);
     head.addEventListener('click', toggle);
     return h('div', { class: 'tl-item', 'data-n': n }, node, h('div', { class: 'lbox' }, head, dd));
+  }
+
+  /* ---------- Class notes and exercise text ---------- */
+
+  function linkify(text) {
+    var out = [];
+    String(text || '').split(/(https:\/\/[^\s<>"']+)/g).forEach(function (part, i) {
+      if (i % 2 === 1) out.push(h('a', { href: part, target: '_blank', rel: 'noopener noreferrer', text: part }));
+      else if (part) out.push(part);
+    });
+    return out;
+  }
+
+  function notesBox(n) {
+    var c = state.content[n] || {};
+    var box = h('div', { class: 'sub' }, h('h5', { text: t('class_notes') }));
+    if (state.isTeacher) box.append(contentEditor(n, 'notes', 'notes_ph'));
+    else if (c.notes) box.append(h('div', { class: 'content-text' }, linkify(c.notes)));
+    else box.append(h('div', { class: 'ph msg', text: t('no_notes') }));
+    return box;
+  }
+
+  function contentEditor(n, field, phKey) {
+    var key = field + '-' + n;
+    var c = state.content[n] || {};
+    var ta = h('textarea', { id: 'ce-' + key, class: 'ce', placeholder: t(phKey), maxlength: '20000', 'aria-label': t(field === 'notes' ? 'class_notes' : 'practice') + ' ' + n });
+    ta.value = state.contentDrafts[key] !== undefined ? state.contentDrafts[key] : (c[field] || '');
+    ta.addEventListener('input', function () { state.contentDrafts[key] = ta.value; });
+    var busy = state.busy.has('ce-' + key);
+    return h('div', { class: 'ce-box' }, ta,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn sm', type: 'button', disabled: busy, text: t('save'), onclick: function () { saveContent(n, field); } }),
+        h('span', { class: 'small muted', id: 'cm-' + key, role: 'status', text: state.contentMsg[key] || '' })));
+  }
+
+  function setContentMsg(key, msgKey) {
+    state.contentMsg[key] = msgKey ? t(msgKey) : '';
+    var el = $('cm-' + key);
+    if (el) el.textContent = state.contentMsg[key];
+  }
+
+  async function saveContent(n, field) {
+    var key = field + '-' + n;
+    var ta = $('ce-' + key);
+    var val = ta ? ta.value : (state.contentDrafts[key] || '');
+    var c = state.content[n] || {};
+    state.busy.add('ce-' + key);
+    setContentMsg(key, 'saving');
+    try {
+      var r = await rpc('teacher_set_content', {
+        p_lecture: n,
+        p_notes: field === 'notes' ? val : (c.notes || ''),
+        p_exercise: field === 'exercise' ? val : (c.exercise || '')
+      }, true);
+      if (!r || !r.ok) throw new Error('content');
+      delete state.contentDrafts[key];
+      setContentMsg(key, 'saved');
+      await refresh(true);
+    } catch (e) {
+      setContentMsg(key, isNetworkError(e) ? 'err_network' : 'save_fail');
+    } finally {
+      state.busy.delete('ce-' + key);
+    }
   }
 
   function recordingBox(n, open) {
@@ -918,7 +991,9 @@ window.PORTAL = {
 
   function exerciseBox(n, st, ans) {
     var box = h('div', { class: 'sub ex ' + (st === 'approved' ? 'ok' : st === 'rejected' ? 'bad' : '') }, h('h5', { text: t('practice') }));
-    if (state.isTeacher) { box.append(h('div', { class: 'ph' })); return box; }
+    if (state.isTeacher) { box.append(contentEditor(n, 'exercise', 'exercise_ph')); return box; }
+    var q = (state.content[n] || {}).exercise;
+    box.append(q ? h('div', { class: 'content-text ex-q' }, linkify(q)) : h('div', { class: 'muted small', text: t('no_exercise') }));
     var editable = st === 'none' || st === 'rejected';
     var ta = h('textarea', { id: 'ans-' + n, placeholder: t('answer_ph'), maxlength: '5000', 'aria-label': t('lecture') + ' ' + n });
     ta.value = state.drafts[n] !== undefined ? state.drafts[n] : (ans ? ans.answer || '' : '');
@@ -942,6 +1017,7 @@ window.PORTAL = {
   function applyData(d) {
     state.meeting = d.meeting || null;
     state.rec = d.recordings || {};
+    state.content = d.content || {};
     if (state.isTeacher) {
       state.students = d.students || [];
     } else {
@@ -981,7 +1057,7 @@ window.PORTAL = {
   }
   function teacherSignOut() {
     saveTS(null);
-    state.isTeacher = false; state.students = []; state.sig = ''; state.meeting = null; state.rec = {};
+    state.isTeacher = false; state.students = []; state.sig = ''; state.meeting = null; state.rec = {}; state.content = {};
     renderAll();
   }
 
