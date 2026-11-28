@@ -243,6 +243,15 @@ textarea[readonly] { background: var(--sunk); }
 .sub.ex.bad { border-color: var(--bad); background: var(--bad-bg); }
 .sub.ex textarea { margin-top: .7rem; }
 .sub.ex .btn { margin-top: .6rem; }
+.ex-card { border: 1px solid var(--line); border-radius: 8px; padding: .8rem; margin-top: .7rem; background: var(--card); }
+.ex-card.ok { border-color: var(--ok); background: var(--ok-bg); }
+.ex-card.bad { border-color: var(--bad); background: var(--bad-bg); }
+.ex-card h6 { margin: 0 0 .4rem; font-size: .95rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.ex-card textarea { margin-top: .6rem; }
+.ex-card .btn { margin-top: .6rem; }
+.ex-new { border-style: dashed; }
+.clip { max-height: 4.5em; overflow: hidden; margin-bottom: .3rem; }
+.ex-hint { margin-top: .4rem; }
 .note { margin-top: .6rem; font-size: .88rem; font-weight: 600; }
 
 footer { text-align: center; padding-block: 1.4rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); background: var(--card); margin-top: 1rem; }
@@ -487,6 +496,9 @@ window.PORTAL = {
       class_notes: 'Class notes', recording: 'Recording', practice: 'Practice exercise',
       notes_ph: 'Write the class notes here. Links starting with https:// become clickable.', exercise_ph: 'Write the exercise for the students here.',
       no_notes: 'No notes yet.', no_exercise: 'No exercise has been added yet.',
+      ex_label: 'Exercise {k}', add_exercise: 'Add exercise', new_exercise: 'New exercise', delete_ex: 'Delete exercise',
+      ex_write_first: 'Please write the exercise first.', progress: '{a} of {b} correct',
+      ex_del_hint: 'Deleting an exercise also deletes the students\u2019 answers to it.',
       answer_ph: 'Write your answer here', submit: 'Submit', resubmit: 'Submit again',
       empty_answer: 'Please write your answer first.',
       note_pending: 'Submitted. Waiting for the teacher to check it.',
@@ -549,6 +561,9 @@ window.PORTAL = {
       class_notes: 'کلاس نوٹس', recording: 'ریکارڈنگ', practice: 'مشق',
       notes_ph: 'کلاس نوٹس یہاں لکھیں۔ https:// سے شروع ہونے والے لنک کلک کے قابل بن جاتے ہیں۔', exercise_ph: 'طلبہ کے لیے مشق یہاں لکھیں۔',
       no_notes: 'ابھی کوئی نوٹس نہیں ہیں۔', no_exercise: 'ابھی کوئی مشق شامل نہیں کی گئی۔',
+      ex_label: 'مشق {k}', add_exercise: 'مشق شامل کریں', new_exercise: 'نئی مشق', delete_ex: 'مشق حذف کریں',
+      ex_write_first: 'پہلے مشق لکھیں۔', progress: '{b} میں سے {a} درست',
+      ex_del_hint: 'مشق حذف کرنے سے طلبہ کے اس مشق کے جوابات بھی حذف ہو جاتے ہیں۔',
       answer_ph: 'اپنا جواب یہاں لکھیں', submit: 'جمع کروائیں', resubmit: 'دوبارہ جمع کروائیں',
       empty_answer: 'پہلے اپنا جواب لکھیں۔',
       note_pending: 'جمع ہو گئی۔ استاد کے چیک کرنے کا انتظار ہے۔',
@@ -570,8 +585,8 @@ window.PORTAL = {
   var state = {
     lang: 'en', ready: false,
     token: null, isTeacher: false,
-    me: null, meeting: null, rec: {}, content: {}, students: [],
-    open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, contentDrafts: {}, contentMsg: {}, busy: new Set(),
+    me: null, meeting: null, rec: {}, content: {}, exercises: {}, students: [],
+    open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, contentDrafts: {}, contentMsg: {}, busy: new Set(), exDrafts: {}, exMsg: {}, exConfirm: '',
     filter: 'pending', showTLogin: false, changingPin: false, loginPin: '',
     noticeKey: '', sig: '', refreshing: false, meetingDirty: false, confirmKey: '', spShown: false
   };
@@ -747,16 +762,26 @@ window.PORTAL = {
     }
   }
 
+  function exIndex() {
+    var m = {};
+    Object.keys(state.exercises || {}).forEach(function (n) {
+      (state.exercises[n] || []).forEach(function (ex, i) { m[ex.id] = { n: +n, k: i + 1, prompt: ex.prompt || '' }; });
+    });
+    return m;
+  }
+
   function teacherItems() {
-    var items = [];
+    var items = [], idx = exIndex();
     state.students.forEach(function (s) {
       var a = s.answers || {}, g = s.grades || {};
-      Object.keys(a).forEach(function (n) {
-        items.push({ uid: s.id, name: (s.first + ' ' + s.last).trim(), n: +n, s: a[n], st: statusOf(a[n], g[n]) });
+      Object.keys(a).forEach(function (id) {
+        var x = idx[id];
+        if (!x) return;
+        items.push({ uid: s.id, name: (s.first + ' ' + s.last).trim(), ex: id, n: x.n, k: x.k, prompt: x.prompt, s: a[id], st: statusOf(a[id], g[id]) });
       });
     });
     var order = { pending: 0, rejected: 1, approved: 2 };
-    items.sort(function (x, y) { return (order[x.st] - order[y.st]) || x.name.localeCompare(y.name) || (x.n - y.n); });
+    items.sort(function (x, y) { return (order[x.st] - order[y.st]) || x.name.localeCompare(y.name) || (x.n - y.n) || (x.k - y.k); });
     return items;
   }
 
@@ -774,13 +799,14 @@ window.PORTAL = {
       return;
     }
     list.forEach(function (i) {
-      var busy = state.busy.has(i.uid + '/' + i.n);
+      var busy = state.busy.has(i.uid + '/' + i.ex);
       var label = i.st === 'pending' ? t('needs_check') : t(STKEY[i.st]);
       box.append(h('div', { class: 'sc' },
         h('div', { class: 'sc-top' },
           h('strong', { text: i.name }), h('span', { class: 'muted', text: '·' }),
-          h('strong', { text: t('lecture') + ' ' + i.n }),
+          h('strong', { text: t('lecture') + ' ' + i.n + ' · ' + t('ex_label', { k: i.k }) }),
           h('span', { class: 'pill ' + i.st, text: label })),
+        h('div', { class: 'muted small content-text clip', text: i.prompt }),
         h('div', { class: 'muted small', text: t('submitted_on') + ': ' + fmtAt(i.s.at) }),
         h('div', { class: 'answer-view', text: i.s.answer || '' }),
         h('div', { class: 'row' },
@@ -856,22 +882,39 @@ window.PORTAL = {
     withFocus(function () { old.replaceWith(fresh); });
   }
 
+  function lectureStatus(n) {
+    var list = state.exercises[n] || [], me = state.me || {};
+    var c = { total: list.length, approved: 0, rejected: 0, pending: 0 };
+    list.forEach(function (ex) {
+      var st = statusOf((me.answers || {})[ex.id], (me.grades || {})[ex.id]);
+      if (c[st] != null) c[st]++;
+    });
+    var st = 'none';
+    if (c.total) {
+      if (c.rejected) st = 'rejected';
+      else if (c.approved === c.total) st = 'approved';
+      else if (c.pending || c.approved) st = 'pending';
+    }
+    c.st = st;
+    return c;
+  }
+
   function lectureItem(n, pm) {
     var teacher = state.isTeacher;
-    var ans = (!teacher && state.me && state.me.lectures) ? state.me.lectures[n] : null;
     var st = 'none', pill = '';
     if (teacher) {
       var c = pm[n] || 0;
       if (c > 0) { st = 'pending'; pill = t('to_check', { n: c }); }
     } else {
-      st = statusOf(ans, state.me && state.me.grades ? state.me.grades[n] : null);
-      pill = t(STKEY[st]);
+      var ls = lectureStatus(n);
+      st = ls.st;
+      pill = st === 'approved' ? t('st_approved') : (ls.total > 1 && ls.approved > 0 ? t('progress', { a: ls.approved, b: ls.total }) : t(STKEY[st]));
     }
     var open = state.open.has(n);
     var dd = h('div', { class: 'dropdown', id: 'dd-' + n, hidden: !open },
       notesBox(n),
       recordingBox(n, open),
-      exerciseBox(n, st, ans)
+      exercisesBox(n)
     );
     var node = h('button', { class: 'node ' + st, type: 'button', 'aria-expanded': String(open), 'aria-controls': 'dd-' + n, 'aria-label': t('lecture') + ' ' + n, text: String(n) });
     var head = h('button', { class: 'lhead', type: 'button', 'aria-expanded': String(open) },
@@ -930,14 +973,13 @@ window.PORTAL = {
     var key = field + '-' + n;
     var ta = $('ce-' + key);
     var val = ta ? ta.value : (state.contentDrafts[key] || '');
-    var c = state.content[n] || {};
     state.busy.add('ce-' + key);
     setContentMsg(key, 'saving');
     try {
       var r = await rpc('teacher_set_content', {
         p_lecture: n,
-        p_notes: field === 'notes' ? val : (c.notes || ''),
-        p_exercise: field === 'exercise' ? val : (c.exercise || '')
+        p_notes: val,
+        p_exercise: ''
       }, true);
       if (!r || !r.ok) throw new Error('content');
       delete state.contentDrafts[key];
@@ -947,6 +989,7 @@ window.PORTAL = {
       setContentMsg(key, isNetworkError(e) ? 'err_network' : 'save_fail');
     } finally {
       state.busy.delete('ce-' + key);
+      renderTimelineItem(n);
     }
   }
 
@@ -989,27 +1032,143 @@ window.PORTAL = {
     return h('div', { class: 'rec-edit' }, kids);
   }
 
-  function exerciseBox(n, st, ans) {
-    var box = h('div', { class: 'sub ex ' + (st === 'approved' ? 'ok' : st === 'rejected' ? 'bad' : '') }, h('h5', { text: t('practice') }));
-    if (state.isTeacher) { box.append(contentEditor(n, 'exercise', 'exercise_ph')); return box; }
-    var q = (state.content[n] || {}).exercise;
-    box.append(q ? h('div', { class: 'content-text ex-q' }, linkify(q)) : h('div', { class: 'muted small', text: t('no_exercise') }));
+  function exercisesBox(n) {
+    var list = state.exercises[n] || [];
+    var box = h('div', { class: 'sub ex-wrap' }, h('h5', { text: t('practice') }));
+    if (!list.length && !state.isTeacher) box.append(h('div', { class: 'ph msg', text: t('no_exercise') }));
+    list.forEach(function (ex, i) {
+      box.append(state.isTeacher ? teacherExercise(n, ex, i + 1) : studentExercise(n, ex, i + 1));
+    });
+    if (state.isTeacher) box.append(newExercise(n));
+    return box;
+  }
+
+  function studentExercise(n, ex, k) {
+    var me = state.me || {};
+    var ans = (me.answers || {})[ex.id];
+    var st = statusOf(ans, (me.grades || {})[ex.id]);
+    var id = ex.id;
+    var card = h('div', { class: 'ex-card ' + (st === 'approved' ? 'ok' : st === 'rejected' ? 'bad' : ''), 'data-ex': id },
+      h('h6', {}, t('ex_label', { k: k }), st !== 'none' ? h('span', { class: 'pill ' + st, text: t(STKEY[st]) }) : null),
+      h('div', { class: 'content-text ex-q' }, linkify(ex.prompt)));
     var editable = st === 'none' || st === 'rejected';
-    var ta = h('textarea', { id: 'ans-' + n, placeholder: t('answer_ph'), maxlength: '5000', 'aria-label': t('lecture') + ' ' + n });
-    ta.value = state.drafts[n] !== undefined ? state.drafts[n] : (ans ? ans.answer || '' : '');
+    var ta = h('textarea', { id: 'ans-' + id, placeholder: t('answer_ph'), maxlength: '5000', 'aria-label': t('ex_label', { k: k }) });
+    ta.value = state.drafts[id] !== undefined ? state.drafts[id] : (ans ? ans.answer || '' : '');
     if (!editable) ta.readOnly = true;
-    var err = h('div', { class: 'err', id: 'err-' + n, role: 'alert', text: state.errs[n] || '' });
-    ta.addEventListener('input', function () { state.drafts[n] = ta.value; state.errs[n] = ''; err.textContent = ''; });
-    box.append(ta);
+    var err = h('div', { class: 'err', id: 'err-' + id, role: 'alert', text: state.errs[id] || '' });
+    ta.addEventListener('input', function () { state.drafts[id] = ta.value; state.errs[id] = ''; err.textContent = ''; });
+    card.append(ta);
     if (editable) {
-      var btn = h('button', { class: 'btn', type: 'button', id: 'sub-' + n, text: t(st === 'rejected' ? 'resubmit' : 'submit') });
-      btn.addEventListener('click', function () { submitExercise(n, btn); });
-      box.append(btn);
+      var btn = h('button', { class: 'btn', type: 'button', id: 'sub-' + id, text: t(st === 'rejected' ? 'resubmit' : 'submit') });
+      btn.addEventListener('click', function () { submitExercise(id, n, btn); });
+      card.append(btn);
     }
     var noteKey = { pending: 'note_pending', approved: 'note_approved', rejected: 'note_rejected' }[st];
-    if (noteKey) box.append(h('div', { class: 'note', text: t(noteKey) }));
-    box.append(err);
-    return box;
+    if (noteKey) card.append(h('div', { class: 'note', text: t(noteKey) }));
+    card.append(err);
+    return card;
+  }
+
+  function setExMsg(key, msgKey) {
+    state.exMsg[key] = msgKey ? t(msgKey) : '';
+    var el = $('xm-' + key);
+    if (el) el.textContent = state.exMsg[key];
+  }
+
+  function teacherExercise(n, ex, k) {
+    var id = ex.id, key = 'xe-' + id;
+    var ta = h('textarea', { id: key, class: 'ce', maxlength: '20000', placeholder: t('exercise_ph'), 'aria-label': t('ex_label', { k: k }) });
+    ta.value = state.exDrafts[id] !== undefined ? state.exDrafts[id] : (ex.prompt || '');
+    ta.addEventListener('input', function () { state.exDrafts[id] = ta.value; });
+    var busy = state.busy.has('x-' + id);
+    var sure = state.exConfirm === id;
+    return h('div', { class: 'ex-card', 'data-ex': id },
+      h('h6', { text: t('ex_label', { k: k }) }), ta,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn sm', type: 'button', id: 'xs-' + id, disabled: busy, text: t('save'), onclick: function () { saveExercise(n, ex); } }),
+        h('button', { class: 'btn bad sm', type: 'button', id: 'xd-' + id, disabled: busy, text: sure ? t('confirm_again') : t('delete_ex'),
+          onclick: function () { askDeleteExercise(n, ex); } }),
+        h('span', { class: 'small muted', id: 'xm-' + id, role: 'status', text: state.exMsg[id] || '' })),
+      sure ? h('div', { class: 'small muted ex-hint', text: t('ex_del_hint') }) : null);
+  }
+
+  function newExercise(n) {
+    var dk = 'new-' + n;
+    var ta = h('textarea', { id: 'xn-' + n, class: 'ce', maxlength: '20000', placeholder: t('exercise_ph'), 'aria-label': t('new_exercise') });
+    ta.value = state.exDrafts[dk] || '';
+    ta.addEventListener('input', function () { state.exDrafts[dk] = ta.value; });
+    var busy = state.busy.has('x-' + dk);
+    return h('div', { class: 'ex-card ex-new' },
+      h('h6', { text: t('new_exercise') }), ta,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn sm', type: 'button', id: 'xa-' + n, disabled: busy, text: t('add_exercise'), onclick: function () { addExercise(n); } }),
+        h('span', { class: 'small muted', id: 'xm-' + dk, role: 'status', text: state.exMsg[dk] || '' })));
+  }
+
+  var exConfirmTimer = null;
+  function askDeleteExercise(n, ex) {
+    if (state.exConfirm === ex.id) { state.exConfirm = ''; clearTimeout(exConfirmTimer); deleteExercise(n, ex); return; }
+    state.exConfirm = ex.id;
+    renderTimelineItem(n);
+    clearTimeout(exConfirmTimer);
+    exConfirmTimer = setTimeout(function () { state.exConfirm = ''; renderTimelineItem(n); }, 4000);
+  }
+
+  async function saveExercise(n, ex) {
+    var ta = $('xe-' + ex.id);
+    var val = (ta ? ta.value : (state.exDrafts[ex.id] || '')).trim();
+    if (!val) { setExMsg(ex.id, 'ex_write_first'); return; }
+    state.busy.add('x-' + ex.id);
+    setExMsg(ex.id, 'saving');
+    try {
+      var r = await rpc('teacher_update_exercise', { p_exercise: ex.id, p_prompt: val }, true);
+      if (!r || !r.ok) throw new Error('save');
+      delete state.exDrafts[ex.id];
+      setExMsg(ex.id, 'saved');
+      await refresh(true);
+    } catch (e) {
+      setExMsg(ex.id, isNetworkError(e) ? 'err_network' : 'save_fail');
+    } finally {
+      state.busy.delete('x-' + ex.id);
+      renderTimelineItem(n);
+    }
+  }
+
+  async function addExercise(n) {
+    var dk = 'new-' + n;
+    var ta = $('xn-' + n);
+    var val = (ta ? ta.value : (state.exDrafts[dk] || '')).trim();
+    if (!val) { setExMsg(dk, 'ex_write_first'); return; }
+    state.busy.add('x-' + dk);
+    setExMsg(dk, 'saving');
+    try {
+      var r = await rpc('teacher_add_exercise', { p_lecture: n, p_prompt: val }, true);
+      if (!r || !r.ok) throw new Error('add');
+      delete state.exDrafts[dk];
+      state.exMsg[dk] = '';
+      await refresh(true);
+    } catch (e) {
+      setExMsg(dk, isNetworkError(e) ? 'err_network' : 'save_fail');
+    } finally {
+      state.busy.delete('x-' + dk);
+      renderTimelineItem(n);
+    }
+  }
+
+  async function deleteExercise(n, ex) {
+    state.busy.add('x-' + ex.id);
+    try {
+      var r = await rpc('teacher_delete_exercise', { p_exercise: ex.id }, true);
+      if (!r || !r.ok) throw new Error('del');
+      delete state.exDrafts[ex.id]; delete state.exMsg[ex.id];
+      await refresh(true);
+    } catch (e) {
+      state.busy.delete('x-' + ex.id);
+      setExMsg(ex.id, isNetworkError(e) ? 'err_network' : 'save_fail');
+      renderTimelineItem(n);
+      return;
+    }
+    state.busy.delete('x-' + ex.id);
   }
 
   /* ---------- Loading data ---------- */
@@ -1018,10 +1177,11 @@ window.PORTAL = {
     state.meeting = d.meeting || null;
     state.rec = d.recordings || {};
     state.content = d.content || {};
+    state.exercises = d.exercises || {};
     if (state.isTeacher) {
       state.students = d.students || [];
     } else {
-      state.me = { name: d.name, must_change: !!d.must_change, lectures: d.answers || {}, grades: d.grades || {} };
+      state.me = { name: d.name, must_change: !!d.must_change, answers: d.answers || {}, grades: d.grades || {} };
     }
   }
 
@@ -1057,7 +1217,7 @@ window.PORTAL = {
   }
   function teacherSignOut() {
     saveTS(null);
-    state.isTeacher = false; state.students = []; state.sig = ''; state.meeting = null; state.rec = {}; state.content = {};
+    state.isTeacher = false; state.students = []; state.sig = ''; state.meeting = null; state.rec = {}; state.content = {}; state.exercises = {};
     renderAll();
   }
 
@@ -1069,36 +1229,36 @@ window.PORTAL = {
     if (el) el.textContent = state.errs[n];
   }
 
-  async function submitExercise(n, btn) {
-    var ta = $('ans-' + n);
-    var text = (state.drafts[n] !== undefined ? state.drafts[n] : (ta ? ta.value : '')).trim();
-    if (!text) { setErr(n, 'empty_answer'); return; }
+  async function submitExercise(id, n, btn) {
+    var ta = $('ans-' + id);
+    var text = (state.drafts[id] !== undefined ? state.drafts[id] : (ta ? ta.value : '')).trim();
+    if (!text) { setErr(id, 'empty_answer'); return; }
     btn.disabled = true;
     try {
-      var r = await rpc('student_submit', { p_token: state.token, p_lecture: n, p_answer: text });
+      var r = await rpc('student_submit', { p_token: state.token, p_exercise: id, p_answer: text });
       if (r && r.ok) {
-        delete state.drafts[n]; state.errs[n] = ''; state.open.add(n);
+        delete state.drafts[id]; state.errs[id] = ''; state.open.add(n);
         await refresh(true);
         renderTimelineItem(n);
       } else if (r && r.error === 'session') {
         clearStudent(); showNotice('session_expired'); renderAll();
       } else {
-        setErr(n, 'submit_fail'); btn.disabled = false;
+        setErr(id, 'submit_fail'); btn.disabled = false;
         if (r && r.error === 'locked') refresh(true);
       }
     } catch (e) {
-      setErr(n, isNetworkError(e) ? 'err_network' : 'submit_fail'); btn.disabled = false;
+      setErr(id, isNetworkError(e) ? 'err_network' : 'submit_fail'); btn.disabled = false;
     }
   }
 
   async function grade(i, status) {
-    var key = i.uid + '/' + i.n;
+    var key = i.uid + '/' + i.ex;
     if (state.busy.has(key)) return;
     state.busy.add(key);
     $('t-msg').textContent = '';
     renderTeacher();
     try {
-      var r = await rpc('teacher_grade', { p_student: i.uid, p_lecture: i.n, p_status: status }, true);
+      var r = await rpc('teacher_grade', { p_student: i.uid, p_exercise: i.ex, p_status: status }, true);
       if (!r || !r.ok) throw new Error('grade');
       await refresh(true);
     } catch (e) {
