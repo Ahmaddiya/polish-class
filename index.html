@@ -275,6 +275,28 @@ details#stu-box { margin-top: 1rem; }
 .ce-box { display: flex; flex-direction: column; gap: .6rem; }
 textarea.ce { min-height: 140px; }
 .row { align-items: center; }
+.md { line-height: 1.75; overflow-wrap: anywhere; }
+.md p { margin: 0 0 .6rem; }
+.md h4, .md h5, .md h6 { margin: .9rem 0 .35rem; color: var(--heading); }
+.md ul, .md ol { margin: .2rem 0 .7rem; padding-inline-start: 1.5rem; }
+.md li { margin: .15rem 0; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: .9rem 0; }
+.md a { color: var(--heading); text-decoration: underline; }
+textarea.ce.urd { direction: rtl; text-align: right; }
+.gc { margin-top: .6rem; }
+.gc textarea { min-height: 64px; }
+.tcomment { margin-top: .6rem; padding: .55rem .8rem; border-radius: 8px; background: var(--card); border: 1px dashed var(--line); font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tcomment b { display: block; font-size: .78rem; color: var(--muted); margin-bottom: .15rem; }
+.chat-list { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: .45rem; padding: .6rem; margin: .7rem 0; border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); }
+.bub { max-width: 82%; padding: .45rem .75rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.bub.mine { align-self: flex-end; background: var(--ok-bg); border-color: var(--ok); }
+.bub small { display: block; margin-top: .15rem; font-size: .72rem; color: var(--muted); }
+.mention { font-weight: 700; color: var(--heading); }
+.chat-form textarea { min-height: 70px; }
+.chat-form .row { margin-top: .5rem; }
+details#chat-d > summary, details#tchat-d > summary { font-weight: 700; cursor: pointer; }
+.tchat-students { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0; }
+.tchat-students .btn[aria-pressed="true"] { outline: 2px solid var(--heading); }
 </style>
 <script>
 /* Public settings. The publishable key is meant to be public. Never put the service_role key or the database password here. */
@@ -395,6 +417,20 @@ window.PORTAL = {
       </details>
     </section>
 
+    <section id="chat" class="card chat" hidden>
+      <details id="chat-d">
+        <summary><span id="chat-title"></span> <span id="chat-badge" class="pill pending" hidden></span></summary>
+        <div id="chat-list" class="chat-list" aria-live="polite"></div>
+        <div class="chat-form">
+          <textarea id="chat-in" maxlength="2000"></textarea>
+          <div class="row">
+            <button id="chat-send" class="btn sm" type="button"></button>
+            <span id="chat-msg" class="small muted" role="status"></span>
+          </div>
+        </div>
+      </details>
+    </section>
+
     <section id="teacher" class="card teacher" hidden>
       <div class="t-head">
         <h3 data-i="t_panel"></h3>
@@ -404,6 +440,21 @@ window.PORTAL = {
           <button id="f-all" class="btn ghost sm" type="button" aria-pressed="false" data-i="f_all"></button>
         </div>
       </div>
+      <details id="tchat-d" class="edit">
+        <summary><span id="tchat-title"></span> <span id="tchat-badge" class="pill pending" hidden></span></summary>
+        <div id="tchat-students" class="tchat-students"></div>
+        <div id="tchat-thread" hidden>
+          <h5 id="tchat-name"></h5>
+          <div id="tchat-list" class="chat-list" aria-live="polite"></div>
+          <div class="chat-form">
+            <textarea id="tchat-in" maxlength="2000"></textarea>
+            <div class="row">
+              <button id="tchat-send" class="btn sm" type="button"></button>
+              <span id="tchat-msg" class="small muted" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </details>
       <div id="t-msg" class="err" role="alert"></div>
       <div id="t-list"></div>
 
@@ -485,6 +536,13 @@ window.PORTAL = {
       lecture: 'Lecture', submitted_on: 'Submitted',
       approve: 'Mark correct (green)', reject: 'Mark incorrect (red)',
       grade_fail: 'Could not save the result. Please try again.',
+      notes_en: 'Notes in English', notes_ur: 'Notes in Urdu', notes_ur_ph: 'Write the Urdu notes here. **bold**, *italic*, - bullets, # heading.',
+      notes_md_hint: 'Formatting: **bold**, *italic*, lines starting with - for bullets, # for a heading.',
+      comment_ph: 'Why? Write a comment for the student (optional)', teacher_comment: 'Teacher’s comment',
+      chat_title: 'Message the teacher', chat_ph: 'Write your message…', chat_send: 'Send', chat_empty: 'No messages yet. Write @teacher and your message. Only you and the teacher can see this chat.',
+      chat_empty_t: 'No messages yet.',
+      chat_fail: 'Message not sent. Please try again.', chat_slow: 'Too many messages. Please wait a minute.', chat_you: 'You', chat_teacher: 'Teacher',
+      t_chat: 'Student messages', t_chat_pick: 'Choose a student to open the chat.', t_chat_reply: 'Write a reply…', t_chat_none: 'No students yet.',
       students_h: 'Students', no_students: 'No students yet.', default_state: 'Default PIN',
       reset_pin: 'Reset PIN', delete_student: 'Delete', confirm_again: 'Tap again to confirm',
       default_pin_h: 'Default PIN for new students (4 to 8 digits)', save: 'Save',
@@ -550,6 +608,13 @@ window.PORTAL = {
       lecture: 'لیکچر', submitted_on: 'جمع کروائی',
       approve: 'درست قرار دیں (سبز)', reject: 'غلط قرار دیں (سرخ)',
       grade_fail: 'نتیجہ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
+      notes_en: 'انگریزی نوٹس', notes_ur: 'اردو نوٹس', notes_ur_ph: 'اردو نوٹس یہاں لکھیں۔ **بولڈ**، *ترچھا*، - سے بلٹ پوائنٹ، # سے عنوان۔',
+      notes_md_hint: 'فارمیٹنگ: **بولڈ**، *ترچھا*، - سے شروع ہونے والی لائن بلٹ پوائنٹ، # عنوان۔',
+      comment_ph: 'وجہ؟ طالب علم کے لیے تبصرہ لکھیں (اختیاری)', teacher_comment: 'استاد کا تبصرہ',
+      chat_title: 'استاد کو پیغام بھیجیں', chat_ph: 'اپنا پیغام لکھیں…', chat_send: 'بھیجیں', chat_empty: 'ابھی کوئی پیغام نہیں۔ @teacher لکھ کر اپنا پیغام لکھیں۔ یہ چیٹ صرف آپ اور استاد دیکھ سکتے ہیں۔',
+      chat_empty_t: 'ابھی کوئی پیغام نہیں۔',
+      chat_fail: 'پیغام نہیں بھیجا جا سکا۔ دوبارہ کوشش کریں۔', chat_slow: 'بہت زیادہ پیغامات۔ ایک منٹ انتظار کریں۔', chat_you: 'آپ', chat_teacher: 'استاد',
+      t_chat: 'طلبہ کے پیغامات', t_chat_pick: 'چیٹ کھولنے کے لیے طالب علم منتخب کریں۔', t_chat_reply: 'جواب لکھیں…', t_chat_none: 'ابھی کوئی طالب علم نہیں۔',
       students_h: 'طلبہ', no_students: 'ابھی کوئی طالب علم نہیں ہے۔', default_state: 'ڈیفالٹ پن',
       reset_pin: 'پن ری سیٹ کریں', delete_student: 'حذف کریں', confirm_again: 'تصدیق کے لیے دوبارہ دبائیں',
       default_pin_h: 'نئے طلبہ کے لیے ڈیفالٹ پن (4 سے 8 ہندسے)', save: 'محفوظ کریں',
@@ -586,7 +651,7 @@ window.PORTAL = {
     lang: 'en', ready: false,
     token: null, isTeacher: false,
     me: null, meeting: null, rec: {}, content: {}, exercises: {}, students: [],
-    open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, contentDrafts: {}, contentMsg: {}, busy: new Set(), exDrafts: {}, exMsg: {}, exConfirm: '',
+    open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, contentDrafts: {}, contentMsg: {}, busy: new Set(), exDrafts: {}, exMsg: {}, exConfirm: '', gcDrafts: {}, chatDraft: '@teacher ', chatOpen: false, tchatOpen: false, tchatSel: '', tchatDrafts: {}, chatMarking: false,
     filter: 'pending', showTLogin: false, changingPin: false, loginPin: '',
     noticeKey: '', sig: '', refreshing: false, meetingDirty: false, confirmKey: '', spShown: false
   };
@@ -719,7 +784,8 @@ window.PORTAL = {
     $('teacher').hidden = !state.isTeacher;
     $('mt-edit').hidden = !state.isTeacher;
     renderMeeting();
-    if (state.isTeacher) { renderTeacher(); renderStudents(); }
+    $('chat').hidden = state.isTeacher;
+    if (state.isTeacher) { withFocus(function () { renderTeacher(); }); renderStudents(); renderTeacherChat(); } else renderChat();
     renderTimeline();
   }
 
@@ -809,11 +875,22 @@ window.PORTAL = {
         h('div', { class: 'muted small content-text clip', text: i.prompt }),
         h('div', { class: 'muted small', text: t('submitted_on') + ': ' + fmtAt(i.s.at) }),
         h('div', { class: 'answer-view', text: i.s.answer || '' }),
+        gradeComment(i),
         h('div', { class: 'row' },
           h('button', { class: 'btn ok sm', type: 'button', disabled: busy || i.st === 'approved', onclick: function () { grade(i, 'approved'); }, text: t('approve') }),
           h('button', { class: 'btn bad sm', type: 'button', disabled: busy || i.st === 'rejected', onclick: function () { grade(i, 'rejected'); }, text: t('reject') }))
       ));
     });
+  }
+
+  function gradeComment(i) {
+    var key = i.uid + '/' + i.ex;
+    var st = state.students.filter(function (x) { return x.id === i.uid; })[0] || {};
+    var g = (st.grades || {})[i.ex] || {};
+    var ta = h('textarea', { id: 'gc-' + key, maxlength: '2000', placeholder: t('comment_ph'), 'aria-label': t('comment_ph') });
+    ta.value = state.gcDrafts[key] !== undefined ? state.gcDrafts[key] : (i.st !== 'pending' ? (g.comment || '') : '');
+    ta.addEventListener('input', function () { state.gcDrafts[key] = ta.value; });
+    return h('div', { class: 'gc' }, ta);
   }
 
   function renderStudents() {
@@ -941,11 +1018,60 @@ window.PORTAL = {
     return out;
   }
 
+  function inlineMd(text) {
+    var out = [];
+    String(text || '').split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*|https:\/\/[^\s<>"']+)/g).forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2 === 0) { out.push(part); return; }
+      if (part.slice(0, 2) === '**') out.push(h('strong', { text: part.slice(2, -2) }));
+      else if (part.charAt(0) === '*') out.push(h('em', { text: part.slice(1, -1) }));
+      else out.push(h('a', { href: part, target: '_blank', rel: 'noopener noreferrer', text: part }));
+    });
+    return out;
+  }
+
+  function mdRender(text) {
+    var root = h('div', { class: 'md' }), list = null, para = [];
+    function flushPara() {
+      if (para.length) {
+        var p = h('p', {});
+        para.forEach(function (ln, i) { if (i) p.append(document.createElement('br')); inlineMd(ln).forEach(function (x) { p.append(x); }); });
+        root.append(p); para = [];
+      }
+    }
+    String(text || '').replace(/\r/g, '').split('\n').forEach(function (line) {
+      var m;
+      if (!line.trim()) { flushPara(); list = null; return; }
+      if ((m = line.match(/^\s*([-•]|\*(?=\s))\s+(.*)$/))) {
+        flushPara();
+        if (!list || list.tagName !== 'UL') { list = h('ul', {}); root.append(list); }
+        list.append(h('li', {}, inlineMd(m[2])));
+      } else if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) {
+        flushPara();
+        if (!list || list.tagName !== 'OL') { list = h('ol', {}); root.append(list); }
+        list.append(h('li', {}, inlineMd(m[1])));
+      } else if ((m = line.match(/^(#{1,3})\s+(.*)$/))) {
+        flushPara(); list = null;
+        root.append(h('h' + (3 + m[1].length), {}, inlineMd(m[2])));
+      } else if (/^\s*-{3,}\s*$/.test(line)) {
+        flushPara(); list = null; root.append(document.createElement('hr'));
+      } else { list = null; para.push(line); }
+    });
+    flushPara();
+    return root;
+  }
+
   function notesBox(n) {
     var c = state.content[n] || {};
     var box = h('div', { class: 'sub' }, h('h5', { text: t('class_notes') }));
-    if (state.isTeacher) box.append(contentEditor(n, 'notes', 'notes_ph'));
-    else if (c.notes) box.append(h('div', { class: 'content-text' }, linkify(c.notes)));
+    if (state.isTeacher) {
+      box.append(h('div', { class: 'small muted', text: t('notes_md_hint') }));
+      box.append(h('h6', { text: t('notes_en') }), contentEditor(n, 'notes', 'notes_ph'));
+      box.append(h('h6', { text: t('notes_ur') }), contentEditor(n, 'notes_ur', 'notes_ur_ph'));
+      return box;
+    }
+    var txt = state.lang === 'ur' ? (c.notes_ur || c.notes) : (c.notes || c.notes_ur);
+    if (txt) box.append(mdRender(txt));
     else box.append(h('div', { class: 'ph msg', text: t('no_notes') }));
     return box;
   }
@@ -953,7 +1079,7 @@ window.PORTAL = {
   function contentEditor(n, field, phKey) {
     var key = field + '-' + n;
     var c = state.content[n] || {};
-    var ta = h('textarea', { id: 'ce-' + key, class: 'ce', placeholder: t(phKey), maxlength: '20000', 'aria-label': t(field === 'notes' ? 'class_notes' : 'practice') + ' ' + n });
+    var ta = h('textarea', { id: 'ce-' + key, class: 'ce' + (field === 'notes_ur' ? ' urd' : ''), dir: field === 'notes_ur' ? 'rtl' : 'ltr', placeholder: t(phKey), maxlength: '20000', 'aria-label': t(field === 'practice' ? 'practice' : field === 'notes_ur' ? 'notes_ur' : 'notes_en') + ' ' + n });
     ta.value = state.contentDrafts[key] !== undefined ? state.contentDrafts[key] : (c[field] || '');
     ta.addEventListener('input', function () { state.contentDrafts[key] = ta.value; });
     var busy = state.busy.has('ce-' + key);
@@ -971,18 +1097,19 @@ window.PORTAL = {
 
   async function saveContent(n, field) {
     var key = field + '-' + n;
-    var ta = $('ce-' + key);
-    var val = ta ? ta.value : (state.contentDrafts[key] || '');
+    var other = field === 'notes' ? 'notes_ur' : 'notes';
+    var okey = other + '-' + n;
+    var c0 = state.content[n] || {};
+    var ta = $('ce-' + key), ota = $('ce-' + okey);
+    var val = ta ? ta.value : (state.contentDrafts[key] !== undefined ? state.contentDrafts[key] : (c0[field] || ''));
+    var oval = ota ? ota.value : (state.contentDrafts[okey] !== undefined ? state.contentDrafts[okey] : (c0[other] || ''));
+    var en = field === 'notes' ? val : oval, ur = field === 'notes' ? oval : val;
     state.busy.add('ce-' + key);
     setContentMsg(key, 'saving');
     try {
-      var r = await rpc('teacher_set_content', {
-        p_lecture: n,
-        p_notes: val,
-        p_exercise: ''
-      }, true);
+      var r = await rpc('teacher_set_notes', { p_lecture: n, p_notes: en, p_notes_ur: ur }, true);
       if (!r || !r.ok) throw new Error('content');
-      delete state.contentDrafts[key];
+      delete state.contentDrafts[key]; delete state.contentDrafts[okey];
       setContentMsg(key, 'saved');
       await refresh(true);
     } catch (e) {
@@ -1065,6 +1192,10 @@ window.PORTAL = {
     }
     var noteKey = { pending: 'note_pending', approved: 'note_approved', rejected: 'note_rejected' }[st];
     if (noteKey) card.append(h('div', { class: 'note', text: t(noteKey) }));
+    var gr = (me.grades || {})[ex.id];
+    if ((st === 'approved' || st === 'rejected') && gr && gr.comment) {
+      card.append(h('div', { class: 'tcomment' }, h('b', { text: t('teacher_comment') }), gr.comment));
+    }
     card.append(err);
     return card;
   }
@@ -1173,6 +1304,124 @@ window.PORTAL = {
 
   /* ---------- Loading data ---------- */
 
+  /* ---------- Private chat ---------- */
+
+  function mentionNodes(text) {
+    var out = [];
+    String(text || '').split(/(@[\p{L}\p{N}_]+)/gu).forEach(function (part, i) {
+      if (!part) return;
+      out.push(i % 2 === 1 ? h('span', { class: 'mention', text: part }) : part);
+    });
+    return out;
+  }
+
+  function bubbles(list, whoKey) {
+    return list.map(function (m) {
+      var who = m.mine ? (state.isTeacher ? t('chat_teacher') : t('chat_you')) : (state.isTeacher ? whoKey : t('chat_teacher'));
+      return h('div', { class: 'bub' + (m.mine ? ' mine' : '') },
+        h('span', {}, mentionNodes(m.body)),
+        h('small', { text: who + ' · ' + fmtAt(m.at) }));
+    });
+  }
+
+  function fillChatList(el, nodes, emptyKey) {
+    var atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+    var first = !el.childNodes.length;
+    el.replaceChildren();
+    if (!nodes.length) el.append(h('div', { class: 'small muted', text: t(emptyKey) }));
+    nodes.forEach(function (x) { el.append(x); });
+    if (atBottom || first) el.scrollTop = el.scrollHeight;
+  }
+
+  function renderChat() {
+    var me = state.me || {};
+    var unread = me.unread || 0;
+    $('chat-title').textContent = t('chat_title');
+    $('chat-badge').hidden = !unread;
+    $('chat-badge').textContent = String(unread);
+    $('chat-d').open = state.chatOpen;
+    var inp = $('chat-in');
+    inp.placeholder = t('chat_ph');
+    if (document.activeElement !== inp) inp.value = state.chatDraft;
+    $('chat-send').textContent = t('chat_send');
+    fillChatList($('chat-list'), bubbles(me.messages || [], ''), 'chat_empty');
+    if (state.chatOpen && unread && !state.chatMarking && state.token) {
+      state.chatMarking = true;
+      rpc('student_mark_read', { p_token: state.token }).then(function () { return refresh(true, true); })
+        .catch(function () {}).then(function () { state.chatMarking = false; });
+    }
+  }
+
+  async function sendChat() {
+    var inp = $('chat-in');
+    var body = (inp.value || '').trim();
+    if (!body || /^@teacher$/i.test(body)) return;
+    $('chat-send').disabled = true;
+    $('chat-msg').textContent = '';
+    try {
+      var r = await rpc('student_send_message', { p_token: state.token, p_body: body });
+      if (r && r.ok) { state.chatDraft = '@teacher '; inp.value = state.chatDraft; await refresh(true, true); var l = $('chat-list'); l.scrollTop = l.scrollHeight; }
+      else if (r && r.error === 'session') { clearStudent(); showNotice('session_expired'); renderAll(); }
+      else $('chat-msg').textContent = t(r && r.error === 'slow' ? 'chat_slow' : 'chat_fail');
+    } catch (e) {
+      $('chat-msg').textContent = t(isNetworkError(e) ? 'err_network' : 'chat_fail');
+    } finally { $('chat-send').disabled = false; }
+  }
+
+  function renderTeacherChat() {
+    $('tchat-title').textContent = t('t_chat');
+    $('tchat-d').open = state.tchatOpen;
+    var tot = state.students.reduce(function (a, s) { return a + (+s.unread || 0); }, 0);
+    $('tchat-badge').hidden = !tot;
+    $('tchat-badge').textContent = String(tot);
+    var box = $('tchat-students');
+    box.replaceChildren();
+    if (!state.students.length) box.append(h('span', { class: 'small muted', text: t('t_chat_none') }));
+    state.students.forEach(function (s) {
+      var nm = (s.first + ' ' + s.last).trim();
+      var b = h('button', { class: 'btn ghost sm', type: 'button', 'aria-pressed': String(state.tchatSel === s.id), onclick: function () { selectThread(s.id); } },
+        nm, +s.unread ? h('span', { class: 'pill pending', text: String(s.unread), style: 'margin-inline-start:.4rem' }) : null);
+      box.append(b);
+    });
+    var cur = state.students.filter(function (s) { return s.id === state.tchatSel; })[0];
+    $('tchat-thread').hidden = !cur;
+    if (!cur) { if (state.students.length) box.append(h('div', { class: 'small muted', style: 'width:100%', text: t('t_chat_pick') })); return; }
+    var nm2 = (cur.first + ' ' + cur.last).trim();
+    $('tchat-name').textContent = nm2;
+    var inp = $('tchat-in');
+    inp.placeholder = t('t_chat_reply');
+    if (document.activeElement !== inp) inp.value = state.tchatDrafts[cur.id] || '';
+    $('tchat-send').textContent = t('chat_send');
+    fillChatList($('tchat-list'), bubbles(cur.messages || [], nm2), 'chat_empty_t');
+    if (state.tchatOpen && +cur.unread && !state.chatMarking) {
+      state.chatMarking = true;
+      rpc('teacher_mark_read', { p_student: cur.id }, true).then(function () { return refresh(true, true); })
+        .catch(function () {}).then(function () { state.chatMarking = false; });
+    }
+  }
+
+  function selectThread(id) {
+    state.tchatSel = id;
+    $('tchat-list').replaceChildren();
+    renderTeacherChat();
+  }
+
+  async function sendTeacherChat() {
+    var inp = $('tchat-in');
+    var body = (inp.value || '').trim();
+    if (!body || !state.tchatSel) return;
+    $('tchat-send').disabled = true;
+    $('tchat-msg').textContent = '';
+    try {
+      var r = await rpc('teacher_send_message', { p_student: state.tchatSel, p_body: body }, true);
+      if (!r || !r.ok) throw new Error('send');
+      delete state.tchatDrafts[state.tchatSel]; inp.value = '';
+      await refresh(true, true); var l = $('tchat-list'); l.scrollTop = l.scrollHeight;
+    } catch (e) {
+      $('tchat-msg').textContent = t(isNetworkError(e) ? 'err_network' : 'chat_fail');
+    } finally { $('tchat-send').disabled = false; }
+  }
+
   function applyData(d) {
     state.meeting = d.meeting || null;
     state.rec = d.recordings || {};
@@ -1181,7 +1430,7 @@ window.PORTAL = {
     if (state.isTeacher) {
       state.students = d.students || [];
     } else {
-      state.me = { name: d.name, must_change: !!d.must_change, answers: d.answers || {}, grades: d.grades || {} };
+      state.me = { name: d.name, must_change: !!d.must_change, answers: d.answers || {}, grades: d.grades || {}, messages: d.messages || [], unread: +d.unread || 0 };
     }
   }
 
@@ -1217,7 +1466,7 @@ window.PORTAL = {
   }
   function teacherSignOut() {
     saveTS(null);
-    state.isTeacher = false; state.students = []; state.sig = ''; state.meeting = null; state.rec = {}; state.content = {}; state.exercises = {};
+    state.isTeacher = false; state.students = []; state.tchatSel = ''; state.sig = ''; state.meeting = null; state.rec = {}; state.content = {}; state.exercises = {};
     renderAll();
   }
 
@@ -1258,8 +1507,11 @@ window.PORTAL = {
     $('t-msg').textContent = '';
     renderTeacher();
     try {
-      var r = await rpc('teacher_grade', { p_student: i.uid, p_exercise: i.ex, p_status: status }, true);
+      var gta = $('gc-' + key);
+      var gcm = gta ? gta.value : (state.gcDrafts[key] || '');
+      var r = await rpc('teacher_grade', { p_student: i.uid, p_exercise: i.ex, p_status: status, p_comment: gcm }, true);
       if (!r || !r.ok) throw new Error('grade');
+      delete state.gcDrafts[key];
       await refresh(true);
     } catch (e) {
       $('t-msg').textContent = t('grade_fail');
@@ -1510,6 +1762,7 @@ window.PORTAL = {
     state.ready = true;
     renderAll();
     setInterval(function () { if (!document.hidden) refresh(false, true); }, POLL_MS);
+    setInterval(function () { if (!document.hidden && (state.chatOpen || state.tchatOpen)) refresh(false, true); }, 8000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(false, true); });
   }
 
@@ -1528,6 +1781,12 @@ window.PORTAL = {
   ['mt-lec', 'mt-date', 'mt-time', 'mt-link'].forEach(function (id) {
     $(id).addEventListener('input', function () { state.meetingDirty = true; $('mt-msg').textContent = ''; });
   });
+  $('chat-d').addEventListener('toggle', function () { state.chatOpen = $('chat-d').open; if (state.chatOpen) renderChat(); });
+  $('tchat-d').addEventListener('toggle', function () { state.tchatOpen = $('tchat-d').open; if (state.tchatOpen) renderTeacherChat(); });
+  $('chat-in').addEventListener('input', function () { state.chatDraft = $('chat-in').value; });
+  $('tchat-in').addEventListener('input', function () { if (state.tchatSel) state.tchatDrafts[state.tchatSel] = $('tchat-in').value; });
+  $('chat-send').addEventListener('click', sendChat);
+  $('tchat-send').addEventListener('click', sendTeacherChat);
   $('f-pending').addEventListener('click', function () { state.filter = 'pending'; renderTeacher(); });
   $('f-all').addEventListener('click', function () { state.filter = 'all'; renderTeacher(); });
 
