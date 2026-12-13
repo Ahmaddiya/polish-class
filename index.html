@@ -299,6 +299,68 @@ textarea.ce.urd { direction: rtl; text-align: right; }
 details#chat-d > summary, details#tchat-d > summary { font-weight: 700; cursor: pointer; }
 .tchat-students { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0; }
 .tchat-students .btn[aria-pressed="true"] { outline: 2px solid var(--heading); }
+
+/* Student progress, traffic light and reactions */
+:root { --yel: #e0a800; --yel-bg: #fff4c2; --yel-ink: #7a5b00; --idle: #c8d5d7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --yel: #fbbf24; --yel-bg: #3b2a08; --yel-ink: #fcd34d; --idle: #35545b; } }
+:root[data-theme="dark"] { --yel: #fbbf24; --yel-bg: #3b2a08; --yel-ink: #fcd34d; --idle: #35545b; }
+.btn.alert:not([aria-pressed="true"]) { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber); }
+#t-list { margin-top: .8rem; }
+.teacher .t-head { margin-bottom: .4rem; }
+#t-msg:empty { display: none; }
+.prog { margin-top: 1rem; }
+.prog-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; }
+.chip small { color: var(--muted); font-weight: 600; }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .85; }
+.lamp { width: 12px; height: 12px; border-radius: 50%; display: inline-block; background: var(--idle); flex: none; }
+.lamp.green { background: var(--ok); }
+.lamp.yellow { background: var(--yel); }
+.lamp.red { background: var(--bad); }
+.pd { border: 1px solid var(--line); border-radius: 10px; background: var(--sunk); padding: 1rem; }
+.pd h4 { margin: 0 0 .15rem; font-size: 1.1rem; color: var(--heading); }
+.pf-top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: .7rem 0; }
+.pf-lights { display: flex; gap: .45rem; padding: .5rem .7rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.pf-lights i { width: 26px; height: 26px; border-radius: 50%; background: var(--idle); opacity: .55; }
+.pf-lights i.on { opacity: 1; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px currentColor; }
+.pf-lights i.r { color: var(--bad); } .pf-lights i.r.on { background: var(--bad); }
+.pf-lights i.y { color: var(--yel); } .pf-lights i.y.on { background: var(--yel); }
+.pf-lights i.g { color: var(--ok); } .pf-lights i.g.on { background: var(--ok); }
+.pf-label { font-weight: 700; font-size: 1rem; }
+.pf-label.red { color: var(--bad-ink); } .pf-label.yellow { color: var(--yel-ink); } .pf-label.green { color: var(--ok-ink); }
+.pf-bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--idle); border: 1px solid var(--line); direction: ltr; }
+.pf-bar span { display: grid; place-items: center; min-width: 0; color: #ffffff; font-size: .78rem; font-weight: 700; }
+.pf-bar .s-ok { background: var(--ok); } .pf-bar .s-bad { background: var(--bad); }
+.pf-bar .s-wait { background: var(--yel); color: #3d2e00; } .pf-bar .s-none { background: var(--idle); color: var(--ink); }
+.pf-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--muted); margin: .5rem 0 .2rem; }
+.pf-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.pf-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.pf-lec { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 .2rem; direction: ltr; }
+.pf-lec span { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; font-size: .78rem; font-weight: 700; color: #ffffff; background: var(--idle); }
+.pf-lec .s-ok { background: var(--ok); } .pf-lec .s-bad { background: var(--bad); }
+.pf-lec .s-wait { background: var(--yel); color: #3d2e00; } .pf-lec .s-none { background: var(--idle); color: var(--ink); }
+.pd h5.cap { margin: 1rem 0 .3rem; font-size: .9rem; color: var(--heading); }
+.cat { border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin-top: .6rem; }
+.cat > summary { cursor: pointer; font-weight: 700; padding: .55rem .8rem; display: flex; gap: .5rem; align-items: center; }
+.cat > div { padding: 0 .8rem .8rem; }
+.cat.k-ok > summary { color: var(--ok-ink); } .cat.k-bad > summary { color: var(--bad-ink); }
+.cat.k-wait > summary { color: var(--yel-ink); } .cat.k-none > summary { color: var(--muted); }
+.sc.compact { padding: .6rem .8rem; }
+.sc.compact .answer-view { max-height: 6.5em; overflow: auto; }
+.nones { display: flex; flex-wrap: wrap; gap: .4rem; padding-top: .3rem; }
+.nones .pill { background: var(--sunk); }
+.rpick { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.rbtn { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .45rem .6rem; min-width: 84px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; cursor: pointer; color: var(--ink); font: 600 .78rem var(--font-body); }
+.rbtn[aria-pressed="true"] { border-color: var(--heading); background: var(--welcome-bg); }
+.rbtn .face { width: 44px; height: 44px; }
+.face { display: inline-block; flex: none; }
+.face svg { width: 100%; height: 100%; display: block; }
+.react { display: flex; align-items: center; gap: 1rem; border-inline-start: 5px solid var(--welcome-edge); background: var(--welcome-bg); }
+.react .face { width: 76px; height: 76px; }
+.react b { display: block; font-size: .8rem; color: var(--muted); font-weight: 600; }
+.react .r-text { font-weight: 700; font-size: 1.05rem; color: var(--heading); line-height: 1.5; }
+.react.r-angry { border-inline-start-color: var(--bad); }
+.react.r-sosotry { border-inline-start-color: var(--yel); }
 </style>
 <script>
 /* Public settings. The publishable key is meant to be public. Never put the service_role key or the database password here. */
@@ -400,6 +462,15 @@ window.PORTAL = {
       </span>
     </div>
 
+    <section id="react" class="card react" hidden>
+      <span id="react-face" class="face"></span>
+      <div>
+        <b id="react-title"></b>
+        <div id="react-text" class="r-text"></div>
+        <div id="react-at" class="small muted"></div>
+      </div>
+    </section>
+
     <section class="card meeting">
       <h3 id="mt-title"></h3>
       <div id="mt-meta" class="meta"></div>
@@ -407,7 +478,7 @@ window.PORTAL = {
       <details id="mt-edit" class="edit" hidden>
         <summary data-i="mt_edit"></summary>
         <form id="mt-form" novalidate>
-          <div><label for="mt-lec" data-i="mt_lec"></label><input id="mt-lec" type="number" min="1" max="100" inputmode="numeric" dir="ltr"></div>
+          <div class="wide"><label for="mt-lec" data-i="mt_lec"></label><input id="mt-lec" type="text" maxlength="60" dir="auto" autocomplete="off"><div class="hint" data-i="mt_lec_hint"></div></div>
           <div><label for="mt-date" data-i="date"></label><input id="mt-date" type="date" dir="ltr"></div>
           <div><label for="mt-time" data-i="time"></label><input id="mt-time" type="time" dir="ltr"></div>
           <div class="wide"><label for="mt-link" data-i="mt_link"></label><input id="mt-link" type="url" placeholder="https://meet.google.com/..." dir="ltr"></div>
@@ -437,11 +508,17 @@ window.PORTAL = {
       <div class="t-head">
         <h3 data-i="t_panel"></h3>
         <div class="t-tools">
-          <span id="t-count" class="pill pending"></span>
-          <button id="f-pending" class="btn ghost sm" type="button" aria-pressed="true" data-i="f_pending"></button>
-          <button id="f-all" class="btn ghost sm" type="button" aria-pressed="false" data-i="f_all"></button>
+          <button id="f-pending" class="btn ghost sm" type="button" aria-pressed="false" aria-controls="t-list"></button>
+          <button id="f-all" class="btn ghost sm" type="button" aria-pressed="false" aria-controls="t-list" data-i="f_all"></button>
         </div>
       </div>
+      <div id="t-msg" class="err" role="alert"></div>
+      <div id="t-list" hidden></div>
+      <details id="prog-d" class="edit prog" open>
+        <summary data-i="prog_h"></summary>
+        <div id="prog-chips" class="prog-chips"></div>
+        <div id="prog-detail" hidden></div>
+      </details>
       <details id="tchat-d" class="edit">
         <summary><span id="tchat-title"></span> <span id="tchat-badge" class="pill pending" hidden></span></summary>
         <div id="tchat-students" class="tchat-students"></div>
@@ -457,8 +534,6 @@ window.PORTAL = {
           </div>
         </div>
       </details>
-      <div id="t-msg" class="err" role="alert"></div>
-      <div id="t-list"></div>
 
       <details id="stu-box" class="edit">
         <summary data-i="students_h"></summary>
@@ -530,9 +605,25 @@ window.PORTAL = {
       next_class: 'Next live class', next_class_n: 'Next live class: Lecture {n}',
       date: 'Date', time: 'Time', tba: 'To be announced',
       join: 'Join Google Meet', link_soon: 'The meeting link will be added soon.',
-      mt_edit: 'Edit meeting (teacher)', mt_lec: 'Lecture number', mt_link: 'Google Meet link',
+      next_class_x: 'Next live class: {x}',
+      mt_lec_hint: 'Write a number (3) or any text (Lecture 3 revision).',
+      mt_edit: 'Edit meeting (teacher)', mt_lec: 'Lecture (number or text)', mt_link: 'Google Meet link',
       mt_save: 'Save meeting', saved: 'Saved.', saving: 'Saving…',
       save_fail: 'Could not save. Please try again.', link_https: 'The link must start with https://',
+      f_pending_n: 'Waiting to check: {n}',
+      prog_h: 'Student progress', prog_pick: 'Tap a student to see the full report.', prog_none_ex: 'No exercises have been added yet.',
+      prog_sum: 'Submitted {a} of {b} exercises', prog_lec: 'By lecture',
+      perf_green: 'Doing well', perf_yellow: 'Needs a little push', perf_red: 'Needs attention', perf_none: 'No data yet',
+      leg_ok: 'Correct', leg_bad: 'Incorrect', leg_wait: 'Waiting', leg_none: 'Not submitted',
+      cat_wait: 'Waiting to check', cat_bad: 'Incorrect (not resubmitted)', cat_ok: 'Correct', cat_none: 'Not submitted yet', cat_empty: 'Nothing here.',
+      react_h: 'Teacher’s reaction', react_pick: 'Send a reaction to this student (a new one replaces the old one)', react_remove: 'Remove reaction',
+      react_sent: 'Sent.', react_removed: 'Removed.', react_fail: 'Could not save the reaction. Please try again.', react_updated: 'Updated',
+      r_excellent: 'Excellent', r_welldone: 'Well done', r_sosotry: 'So-so', r_angry: 'Angry',
+      rt_excellent: 'Excellent work! Your teacher is very happy with you.',
+      rt_welldone: 'Well done! Keep it up.',
+      rt_sosotry: 'So-so. Good try, keep going.',
+      rt_angry: 'Your teacher is not happy with your exercises. Please do them.',
+      react_title: 'Message from your teacher',
       t_panel: 'Check exercises', to_check: '{n} to check', f_pending: 'Waiting', f_all: 'All',
       none_pending: 'Nothing is waiting to be checked.', none_all: 'No exercises have been submitted yet.',
       lecture: 'Lecture', submitted_on: 'Submitted',
@@ -602,9 +693,25 @@ window.PORTAL = {
       next_class: 'اگلی لائیو کلاس', next_class_n: 'اگلی لائیو کلاس: لیکچر {n}',
       date: 'تاریخ', time: 'وقت', tba: 'بعد میں بتایا جائے گا',
       join: 'گوگل میٹ میں شامل ہوں', link_soon: 'میٹنگ کا لنک جلد شامل کیا جائے گا۔',
-      mt_edit: 'میٹنگ تبدیل کریں (استاد)', mt_lec: 'لیکچر نمبر', mt_link: 'گوگل میٹ کا لنک',
+      next_class_x: 'اگلی لائیو کلاس: {x}',
+      mt_lec_hint: 'نمبر (3) یا کوئی بھی متن (لیکچر 3 ریوژن) لکھ سکتے ہیں۔',
+      mt_edit: 'میٹنگ تبدیل کریں (استاد)', mt_lec: 'لیکچر (نمبر یا متن)', mt_link: 'گوگل میٹ کا لنک',
       mt_save: 'میٹنگ محفوظ کریں', saved: 'محفوظ ہو گیا۔', saving: 'محفوظ ہو رہا ہے…',
       save_fail: 'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔', link_https: 'لنک https:// سے شروع ہونا چاہیے۔',
+      f_pending_n: 'چیک کرنے کے منتظر: {n}',
+      prog_h: 'طلبہ کی کارکردگی', prog_pick: 'مکمل رپورٹ دیکھنے کے لیے طالب علم کے نام پر دبائیں۔', prog_none_ex: 'ابھی کوئی مشق شامل نہیں کی گئی۔',
+      prog_sum: '{b} میں سے {a} مشقیں جمع ہوئیں', prog_lec: 'لیکچر کے حساب سے',
+      perf_green: 'بہت اچھی کارکردگی', perf_yellow: 'تھوڑی توجہ درکار ہے', perf_red: 'خصوصی توجہ درکار ہے', perf_none: 'ابھی کوئی ڈیٹا نہیں',
+      leg_ok: 'درست', leg_bad: 'غلط', leg_wait: 'انتظار میں', leg_none: 'جمع نہیں ہوئی',
+      cat_wait: 'چیک ہونے کے منتظر', cat_bad: 'غلط (دوبارہ جمع نہیں ہوئی)', cat_ok: 'درست', cat_none: 'ابھی جمع نہیں ہوئی', cat_empty: 'یہاں کچھ نہیں۔',
+      react_h: 'استاد کا ردِعمل', react_pick: 'اس طالب علم کو ردِعمل بھیجیں (نیا ردِعمل پرانے کی جگہ لے لے گا)', react_remove: 'ردِعمل ہٹائیں',
+      react_sent: 'بھیج دیا گیا۔', react_removed: 'ہٹا دیا گیا۔', react_fail: 'ردِعمل محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔', react_updated: 'تازہ ترین',
+      r_excellent: 'شاندار', r_welldone: 'شاباش', r_sosotry: 'ٹھیک ٹھاک', r_angry: 'ناراض',
+      rt_excellent: 'شاندار کام! استاد آپ سے بہت خوش ہیں۔',
+      rt_welldone: 'شاباش! اسی طرح جاری رکھیں۔',
+      rt_sosotry: 'ٹھیک ٹھاک۔ اچھی کوشش، آگے بڑھتے رہیں۔',
+      rt_angry: 'استاد آپ کی مشقوں سے خوش نہیں ہیں۔ براہِ کرم مشقیں مکمل کریں۔',
+      react_title: 'استاد کی طرف سے پیغام',
       t_panel: 'مشقیں چیک کریں', to_check: '{n} چیک کرنی ہیں', f_pending: 'زیرِ انتظار', f_all: 'سب',
       none_pending: 'چیک کرنے کے لیے کچھ باقی نہیں۔', none_all: 'ابھی تک کوئی مشق جمع نہیں ہوئی۔',
       lecture: 'لیکچر', submitted_on: 'جمع کروائی',
@@ -654,14 +761,14 @@ window.PORTAL = {
     token: null, isTeacher: false,
     me: null, meeting: null, rec: {}, content: {}, exercises: {}, students: [],
     open: new Set(), drafts: {}, linkDrafts: {}, errs: {}, recMsg: {}, contentDrafts: {}, contentMsg: {}, busy: new Set(), exDrafts: {}, exMsg: {}, exConfirm: '', gcDrafts: {}, chatDraft: '@teacher ', chatOpen: false, tchatOpen: false, tchatSel: '', tchatDrafts: {}, chatMarking: false,
-    filter: 'pending', showTLogin: false, changingPin: false, loginPin: '',
+    tOpen: '', progSel: '', progCat: { wait: true, bad: true, ok: true, none: true }, reactMsg: '', showTLogin: false, changingPin: false, loginPin: '',
     noticeKey: '', sig: '', refreshing: false, meetingDirty: false, confirmKey: '', spShown: false
   };
   try { var sl = localStorage.getItem('lang'); if (sl === 'ur' || sl === 'en') state.lang = sl; } catch (_) {}
 
   function t(key, vars) {
     var s = (TEXT[state.lang] && TEXT[state.lang][key]) || TEXT.en[key] || key;
-    if (vars) Object.keys(vars).forEach(function (k) { s = s.replace('{' + k + '}', vars[k]); });
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.replace('{' + k + '}', function () { return String(vars[k]); }); });
     return s;
   }
 
@@ -787,6 +894,7 @@ window.PORTAL = {
     $('mt-edit').hidden = !state.isTeacher;
     renderMeeting();
     $('chat').hidden = state.isTeacher;
+    renderReactionBox();
     if (state.isTeacher) { withFocus(function () { renderTeacher(); }); renderStudents(); renderTeacherChat(); } else renderChat();
     renderTimeline();
   }
@@ -810,7 +918,7 @@ window.PORTAL = {
     var m = state.meeting || {};
     var d = fmtDate(m.date);
     var tm = /^\d{2}:\d{2}/.test(m.time || '') ? m.time.slice(0, 5) : null;
-    $('mt-title').textContent = m.lecture ? t('next_class_n', { n: m.lecture }) : t('next_class');
+    $('mt-title').textContent = m.label ? t('next_class_x', { x: m.label }) : (m.lecture ? t('next_class_n', { n: m.lecture }) : t('next_class'));
     $('mt-meta').textContent = t('date') + ': ' + (d || t('tba')) + '  |  ' + t('time') + ': ' + (tm || t('tba'));
     var link = (typeof m.link === 'string' && m.link.indexOf('https://') === 0) ? m.link : null;
     var slot = $('mt-link-slot');
@@ -823,7 +931,7 @@ window.PORTAL = {
       );
     }
     if (!state.meetingDirty) {
-      $('mt-lec').value = m.lecture || '';
+      $('mt-lec').value = m.label || m.lecture || '';
       $('mt-date').value = m.date || '';
       $('mt-time').value = tm || '';
       $('mt-link').value = m.link || '';
@@ -853,46 +961,239 @@ window.PORTAL = {
     return items;
   }
 
+  /* ---------- Teacher reactions: faces drawn in the site colours ---------- */
+
+  var REACT = ['excellent', 'welldone', 'sosotry', 'angry'];
+  var FACE_ART = {
+    excellent:
+      '<circle cx="50" cy="50" r="44" fill="#0f7d70"/><ellipse cx="38" cy="25" rx="21" ry="9" fill="#fff" opacity=".16"/>' +
+      '<path d="M28 44q7-10 14 0M58 44q7-10 14 0" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M28 56q22 34 44 0z" fill="#fff"/>' +
+      '<path d="M86 6l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6zM12 12l1.8 4 4 1.8-4 1.8-1.8 4-1.8-4-4-1.8 4-1.8z" fill="#e0a800"/>',
+    welldone:
+      '<circle cx="44" cy="52" r="38" fill="#2f9a6b"/><ellipse cx="34" cy="34" rx="17" ry="8" fill="#fff" opacity=".16"/>' +
+      '<circle cx="31" cy="46" r="4.6" fill="#fff"/><circle cx="56" cy="46" r="4.6" fill="#fff"/>' +
+      '<path d="M26 62q17 15 34 0" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<g fill="#fff" stroke="#2f9a6b" stroke-width="3" stroke-linejoin="round"><rect x="68" y="20" width="14" height="38" rx="7"/><rect x="64" y="50" width="30" height="36" rx="10"/></g>' +
+      '<path d="M72 65h18M72 74h18" stroke="#2f9a6b" stroke-width="2.6" stroke-linecap="round"/>',
+    sosotry:
+      '<circle cx="50" cy="50" r="44" fill="#c99a2e"/><ellipse cx="38" cy="25" rx="21" ry="9" fill="#fff" opacity=".16"/>' +
+      '<circle cx="34" cy="48" r="4.8" fill="#fff"/><circle cx="66" cy="48" r="4.8" fill="#fff"/>' +
+      '<path d="M24 38l18-5M58 31l18 6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M32 68q6-7 12 0t12 0t12 0" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M86 22c5 8 8 12 4 17a6 6 0 0 1-9 0c-4-5-1-9 5-17z" fill="#7fc4d8"/>',
+    angry:
+      '<circle cx="50" cy="50" r="44" fill="#c4553f"/><ellipse cx="38" cy="25" rx="21" ry="9" fill="#fff" opacity=".16"/>' +
+      '<path d="M25 33l19 11M75 33L56 44" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>' +
+      '<circle cx="36" cy="53" r="4.8" fill="#fff"/><circle cx="64" cy="53" r="4.8" fill="#fff"/>' +
+      '<path d="M31 76q19-18 38 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+  };
+  function faceSvg(kind) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + (FACE_ART[kind] || '') + '</svg>';
+  }
+  function faceEl(kind) {
+    var e = h('span', { class: 'face', 'aria-hidden': 'true' });
+    e.innerHTML = faceSvg(kind);
+    return e;
+  }
+
+  function renderReactionBox() {
+    var box = $('react');
+    var r = (!state.isTeacher && state.me) ? state.me.reaction : null;
+    if (!r || !FACE_ART[r.kind]) { box.hidden = true; return; }
+    box.hidden = false;
+    box.className = 'card react r-' + r.kind;
+    $('react-face').innerHTML = faceSvg(r.kind);
+    $('react-title').textContent = t('react_title');
+    $('react-text').textContent = t('rt_' + r.kind);
+    $('react-at').textContent = r.at ? t('react_updated') + ': ' + fmtAt(r.at) : '';
+  }
+
+  async function setReaction(sid, kind) {
+    var st = state.students.filter(function (x) { return x.id === sid; })[0];
+    if (st && ((st.reaction && st.reaction.kind) || '') === kind) return;
+    state.reactMsg = '';
+    try {
+      var r = await rpc('teacher_set_reaction', { p_student: sid, p_kind: kind }, true);
+      if (!r || !r.ok) throw new Error('react');
+      state.reactMsg = t(kind ? 'react_sent' : 'react_removed');
+      await refresh(true);
+    } catch (e) {
+      state.reactMsg = t(isNetworkError(e) ? 'err_network' : 'react_fail');
+    }
+    renderTeacher();
+  }
+
+  /* ---------- Teacher: check exercises ---------- */
+
   function renderTeacher() {
     var items = teacherItems();
     var pend = items.filter(function (i) { return i.st === 'pending'; }).length;
-    $('t-count').textContent = t('to_check', { n: pend });
-    $('f-pending').setAttribute('aria-pressed', String(state.filter === 'pending'));
-    $('f-all').setAttribute('aria-pressed', String(state.filter === 'all'));
-    var list = items.filter(function (i) { return state.filter === 'all' || i.st === 'pending'; });
+    var fp = $('f-pending'), fa = $('f-all');
+    fp.textContent = t('f_pending_n', { n: pend });
+    fp.classList.toggle('alert', pend > 0);
+    fp.setAttribute('aria-pressed', String(state.tOpen === 'pending'));
+    fa.setAttribute('aria-pressed', String(state.tOpen === 'all'));
     var box = $('t-list');
+    box.hidden = !state.tOpen;
     box.replaceChildren();
-    if (!list.length) {
-      box.append(h('p', { class: 'muted', text: t(state.filter === 'all' ? 'none_all' : 'none_pending') }));
-      return;
+    if (state.tOpen) {
+      var list = items.filter(function (i) { return state.tOpen === 'all' || i.st === 'pending'; });
+      if (!list.length) box.append(h('p', { class: 'muted', text: t(state.tOpen === 'all' ? 'none_all' : 'none_pending') }));
+      list.forEach(function (i) { box.append(itemCard(i, 'c', false)); });
     }
-    list.forEach(function (i) {
-      var busy = state.busy.has(i.uid + '/' + i.ex);
-      var label = i.st === 'pending' ? t('needs_check') : t(STKEY[i.st]);
-      box.append(h('div', { class: 'sc' },
-        h('div', { class: 'sc-top' },
-          h('strong', { text: i.name }), h('span', { class: 'muted', text: '·' }),
-          h('strong', { text: t('lecture') + ' ' + i.n + ' · ' + t('ex_label', { k: i.k }) }),
-          h('span', { class: 'pill ' + i.st, text: label })),
-        h('div', { class: 'muted small content-text clip', text: i.prompt }),
-        h('div', { class: 'muted small', text: t('submitted_on') + ': ' + fmtAt(i.s.at) }),
-        h('div', { class: 'answer-view', text: i.s.answer || '' }),
-        gradeComment(i),
-        h('div', { class: 'row' },
-          h('button', { class: 'btn ok sm', type: 'button', disabled: busy || i.st === 'approved', onclick: function () { grade(i, 'approved'); }, text: t('approve') }),
-          h('button', { class: 'btn bad sm', type: 'button', disabled: busy || i.st === 'rejected', onclick: function () { grade(i, 'rejected'); }, text: t('reject') }))
-      ));
-    });
+    renderProgress();
   }
 
-  function gradeComment(i) {
+  function gradeOf(uid, ex) {
+    var st = state.students.filter(function (x) { return x.id === uid; })[0] || {};
+    return (st.grades || {})[ex] || {};
+  }
+
+  function itemCard(i, ctx, compact) {
+    var busy = state.busy.has(i.uid + '/' + i.ex);
+    var label = i.st === 'pending' ? t('needs_check') : t(STKEY[i.st]);
+    var gr = gradeOf(i.uid, i.ex);
+    return h('div', { class: 'sc' + (compact ? ' compact' : '') },
+      h('div', { class: 'sc-top' },
+        compact ? null : [h('strong', { text: i.name }), h('span', { class: 'muted', text: '·' })],
+        h('strong', { text: t('lecture') + ' ' + i.n + ' · ' + t('ex_label', { k: i.k }) }),
+        h('span', { class: 'pill ' + i.st, text: label })),
+      compact ? null : h('div', { class: 'muted small content-text clip', text: i.prompt }),
+      h('div', { class: 'muted small', text: t('submitted_on') + ': ' + fmtAt(i.s.at) }),
+      h('div', { class: 'answer-view', text: i.s.answer || '' }),
+      compact ? ((i.st !== 'pending' && gr.comment) ? h('div', { class: 'tcomment' }, h('b', { text: t('teacher_comment') }), gr.comment) : null) : gradeComment(i, ctx),
+      h('div', { class: 'row', style: 'margin-top:.5rem' },
+        h('button', { class: 'btn ok sm', type: 'button', disabled: busy || i.st === 'approved', onclick: function () { grade(i, 'approved'); }, text: t('approve') }),
+        h('button', { class: 'btn bad sm', type: 'button', disabled: busy || i.st === 'rejected', onclick: function () { grade(i, 'rejected'); }, text: t('reject') }))
+    );
+  }
+
+  function gradeComment(i, ctx) {
     var key = i.uid + '/' + i.ex;
-    var st = state.students.filter(function (x) { return x.id === i.uid; })[0] || {};
-    var g = (st.grades || {})[i.ex] || {};
-    var ta = h('textarea', { id: 'gc-' + key, maxlength: '2000', placeholder: t('comment_ph'), 'aria-label': t('comment_ph') });
+    var g = gradeOf(i.uid, i.ex);
+    var ta = h('textarea', { id: 'gc-' + ctx + '-' + key, maxlength: '2000', placeholder: t('comment_ph'), 'aria-label': t('comment_ph') });
     ta.value = state.gcDrafts[key] !== undefined ? state.gcDrafts[key] : (i.st !== 'pending' ? (g.comment || '') : '');
     ta.addEventListener('input', function () { state.gcDrafts[key] = ta.value; });
     return h('div', { class: 'gc' }, ta);
+  }
+
+  /* ---------- Teacher: student progress ---------- */
+
+  function allExercises() {
+    var out = [];
+    Object.keys(state.exercises || {}).forEach(function (n) {
+      (state.exercises[n] || []).forEach(function (ex, i) { out.push({ id: ex.id, n: +n, k: i + 1 }); });
+    });
+    out.sort(function (a, b) { return (a.n - b.n) || (a.k - b.k); });
+    return out;
+  }
+
+  var CAT_OF = { approved: 'ok', rejected: 'bad', pending: 'wait', none: 'none' };
+  function studentStats(s, exs) {
+    var idx = exIndex(), name = (s.first + ' ' + s.last).trim();
+    var c = { total: exs.length, ok: 0, bad: 0, wait: 0, none: 0, done: 0, items: { ok: [], bad: [], wait: [], none: [] }, lec: {} };
+    exs.forEach(function (x) {
+      var a = (s.answers || {})[x.id];
+      var st = statusOf(a, (s.grades || {})[x.id]);
+      var key = CAT_OF[st];
+      c[key]++;
+      var L = c.lec[x.n] = c.lec[x.n] || { ok: 0, bad: 0, wait: 0, none: 0, total: 0 };
+      L[key]++; L.total++;
+      if (key === 'none') c.items.none.push(x);
+      else c.items[key].push({ uid: s.id, name: name, ex: x.id, n: x.n, k: x.k, prompt: (idx[x.id] || {}).prompt || '', s: a, st: st });
+    });
+    c.done = c.total - c.none;
+    return c;
+  }
+
+  /* Red / yellow / green: share of exercises that are wrong or not yet submitted (waiting ones are the teacher's job, so they do not count against the student). */
+  function perfLevel(c) {
+    if (!c.total) return 'none';
+    var p = (c.bad + c.none) / c.total;
+    return p <= 0.2 ? 'green' : (p <= 0.45 ? 'yellow' : 'red');
+  }
+
+  function renderProgress() {
+    var chips = $('prog-chips'), det = $('prog-detail');
+    chips.replaceChildren();
+    if (!state.students.length) { chips.append(h('span', { class: 'small muted', text: t('no_students') })); det.hidden = true; return; }
+    var exs = allExercises();
+    var sel = null;
+    state.students.forEach(function (s) {
+      var c = studentStats(s, exs), lvl = perfLevel(c);
+      if (s.id === state.progSel) sel = { s: s, c: c, lvl: lvl };
+      chips.append(h('button', { class: 'btn ghost sm chip', type: 'button', 'aria-pressed': String(s.id === state.progSel),
+        onclick: function () { state.progSel = (state.progSel === s.id) ? '' : s.id; state.reactMsg = ''; renderProgress(); } },
+        h('i', { class: 'lamp ' + (lvl === 'none' ? '' : lvl) }), (s.first + ' ' + s.last).trim(), h('small', { text: c.done + '/' + c.total })));
+    });
+    if (!sel) {
+      det.hidden = true; det.replaceChildren();
+      chips.append(h('div', { class: 'small muted', style: 'width:100%', text: t('prog_pick') }));
+      return;
+    }
+    det.hidden = false;
+    withFocus(function () { det.replaceChildren(studentDetail(sel.s, sel.c, sel.lvl)); });
+  }
+
+  function studentDetail(s, c, lvl) {
+    var nm = (s.first + ' ' + s.last).trim();
+    var root = h('div', { class: 'pd' }, h('h4', { text: nm }));
+    if (!c.total) { root.append(h('p', { class: 'muted', text: t('prog_none_ex') })); return root; }
+    root.append(h('div', { class: 'small muted', text: t('prog_sum', { a: c.done, b: c.total }) }));
+    root.append(h('div', { class: 'pf-top' },
+      h('div', { class: 'pf-lights', role: 'img', 'aria-label': t('perf_' + lvl) },
+        h('i', { class: 'r' + (lvl === 'red' ? ' on' : '') }), h('i', { class: 'y' + (lvl === 'yellow' ? ' on' : '') }), h('i', { class: 'g' + (lvl === 'green' ? ' on' : '') })),
+      h('div', { class: 'pf-label ' + lvl, text: t('perf_' + lvl) })));
+    var seg = [['ok', 's-ok', 'leg_ok'], ['bad', 's-bad', 'leg_bad'], ['wait', 's-wait', 'leg_wait'], ['none', 's-none', 'leg_none']];
+    var bar = h('div', { class: 'pf-bar', role: 'img', 'aria-label': seg.map(function (x) { return t(x[2]) + ' ' + c[x[0]]; }).join(', ') });
+    seg.forEach(function (x) {
+      if (!c[x[0]]) return;
+      bar.append(h('span', { class: x[1], style: 'flex:' + c[x[0]] + ' 1 0', title: t(x[2]) + ': ' + c[x[0]], text: String(c[x[0]]) }));
+    });
+    root.append(bar);
+    var leg = h('div', { class: 'pf-legend' });
+    var colorOf = { ok: 'var(--ok)', bad: 'var(--bad)', wait: 'var(--yel)', none: 'var(--idle)' };
+    seg.forEach(function (x) { leg.append(h('span', {}, h('i', { style: 'background:' + colorOf[x[0]] }), t(x[2]) + ': ' + c[x[0]])); });
+    root.append(leg);
+    var lecs = Object.keys(c.lec).map(Number).sort(function (a, b) { return a - b; });
+    if (lecs.length > 1) {
+      root.append(h('h5', { class: 'cap', text: t('prog_lec') }));
+      var tiles = h('div', { class: 'pf-lec' });
+      lecs.forEach(function (n) {
+        var L = c.lec[n], cls = L.bad ? 's-bad' : (L.ok === L.total ? 's-ok' : ((L.wait || L.ok) ? 's-wait' : 's-none'));
+        tiles.append(h('span', { class: cls, title: t('lecture') + ' ' + n + ': ' + L.ok + '/' + L.total, text: String(n) }));
+      });
+      root.append(tiles);
+    }
+
+    /* reaction picker */
+    var cur = (s.reaction && s.reaction.kind) || '';
+    root.append(h('h5', { class: 'cap', text: t('react_h') }), h('div', { class: 'small muted', text: t('react_pick') }));
+    var pick = h('div', { class: 'rpick' });
+    REACT.forEach(function (k) {
+      pick.append(h('button', { class: 'rbtn', type: 'button', 'aria-pressed': String(cur === k), onclick: function () { setReaction(s.id, k); } }, faceEl(k), t('r_' + k)));
+    });
+    root.append(pick);
+    root.append(h('div', { class: 'row', style: 'margin-top:.4rem' },
+      cur ? h('button', { class: 'btn ghost sm', type: 'button', onclick: function () { setReaction(s.id, ''); }, text: t('react_remove') }) : null,
+      h('span', { class: 'small muted', role: 'status', text: state.reactMsg || '' })));
+
+    /* the four groups */
+    var cats = [['wait', 'cat_wait'], ['bad', 'cat_bad'], ['ok', 'cat_ok'], ['none', 'cat_none']];
+    cats.forEach(function (ct) {
+      var k = ct[0], list = c.items[k];
+      var d = h('details', { class: 'cat k-' + k }, h('summary', {}, t(ct[1]) + ' (' + list.length + ')'));
+      if (state.progCat[k]) d.setAttribute('open', '');
+      d.addEventListener('toggle', function () { state.progCat[k] = d.open; });
+      var body = h('div', {});
+      if (!list.length) body.append(h('div', { class: 'small muted', text: t('cat_empty') }));
+      else if (k === 'none') body.append(h('div', { class: 'nones' }, list.map(function (x) { return h('span', { class: 'pill', text: t('lecture') + ' ' + x.n + ' · ' + t('ex_label', { k: x.k }) }); })));
+      else list.forEach(function (i) { body.append(itemCard(i, 'p', k !== 'wait')); });
+      d.append(body);
+      root.append(d);
+    });
+    return root;
   }
 
   function renderStudents() {
@@ -1439,7 +1740,7 @@ window.PORTAL = {
     if (state.isTeacher) {
       state.students = d.students || [];
     } else {
-      state.me = { name: d.name, must_change: !!d.must_change, answers: d.answers || {}, grades: d.grades || {}, messages: d.messages || [], unread: +d.unread || 0 };
+      state.me = { name: d.name, must_change: !!d.must_change, answers: d.answers || {}, grades: d.grades || {}, messages: d.messages || [], unread: +d.unread || 0, reaction: d.reaction || null };
     }
   }
 
@@ -1514,10 +1815,10 @@ window.PORTAL = {
     if (state.busy.has(key)) return;
     state.busy.add(key);
     $('t-msg').textContent = '';
-    renderTeacher();
+    withFocus(renderTeacher);
     try {
-      var gta = $('gc-' + key);
-      var gcm = gta ? gta.value : (state.gcDrafts[key] || '');
+      var gcm = state.gcDrafts[key];
+      if (gcm === undefined) gcm = (i.st !== 'pending') ? (gradeOf(i.uid, i.ex).comment || '') : '';
       var r = await rpc('teacher_grade', { p_student: i.uid, p_exercise: i.ex, p_status: status, p_comment: gcm }, true);
       if (!r || !r.ok) throw new Error('grade');
       delete state.gcDrafts[key];
@@ -1526,7 +1827,7 @@ window.PORTAL = {
       $('t-msg').textContent = t('grade_fail');
     } finally {
       state.busy.delete(key);
-      renderTeacher();
+      withFocus(renderTeacher);
     }
   }
 
@@ -1729,11 +2030,14 @@ window.PORTAL = {
     var msg = $('mt-msg');
     var link = $('mt-link').value.trim();
     if (link && link.indexOf('https://') !== 0) { msg.textContent = t('link_https'); return; }
-    var lec = parseInt($('mt-lec').value, 10);
+    var lecText = $('mt-lec').value.trim().replace(/\s+/g, ' ');
+    var lecNum = /^\d{1,3}$/.test(lecText) ? parseInt(lecText, 10) : null;
+    if (lecNum !== null && (lecNum < 1 || lecNum > TOTAL)) { lecNum = null; }
+    var lecLabel = (lecNum !== null) ? '' : lecText;
     msg.textContent = t('saving');
     try {
       var r = await rpc('teacher_set_meeting', {
-        p_lecture: (lec >= 1 && lec <= TOTAL) ? lec : null, p_date: $('mt-date').value || '', p_time: $('mt-time').value || '', p_link: link
+        p_lecture: lecNum, p_label: lecLabel, p_date: $('mt-date').value || '', p_time: $('mt-time').value || '', p_link: link
       }, true);
       if (!r || !r.ok) throw new Error('mt');
       state.meetingDirty = false;
@@ -1796,8 +2100,8 @@ window.PORTAL = {
   $('tchat-in').addEventListener('input', function () { if (state.tchatSel) state.tchatDrafts[state.tchatSel] = $('tchat-in').value; });
   $('chat-send').addEventListener('click', sendChat);
   $('tchat-send').addEventListener('click', sendTeacherChat);
-  $('f-pending').addEventListener('click', function () { state.filter = 'pending'; renderTeacher(); });
-  $('f-all').addEventListener('click', function () { state.filter = 'all'; renderTeacher(); });
+  $('f-pending').addEventListener('click', function () { state.tOpen = (state.tOpen === 'pending') ? '' : 'pending'; renderTeacher(); });
+  $('f-all').addEventListener('click', function () { state.tOpen = (state.tOpen === 'all') ? '' : 'all'; renderTeacher(); });
 
   boot();
 })();
